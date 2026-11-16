@@ -114,6 +114,7 @@
       const fallback = document.querySelector("#runtime-fallback");
       const fallbackMessage = document.querySelector("#runtime-fallback-message");
       window.showFormaFallback = (message) => {
+        if (!fallback.hidden) return; // keep the first diagnosis: it is the most specific one
         fallbackMessage.textContent = message;
         fallback.hidden = false;
       };
