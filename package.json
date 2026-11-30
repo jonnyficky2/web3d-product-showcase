@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Forma - interactive Three.js product showcase. The application runtime stays zero-build; this manifest only provides dev-only browser test tooling.",
   "scripts": {
+    "dev": "npm run serve",
     "serve": "python3 -m http.server 8000",
     "test": "node --test tests/*.test.js"
   },
