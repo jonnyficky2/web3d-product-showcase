@@ -61,12 +61,31 @@ Jika Anda lebih terbiasa dengan ekosistem Node.js atau ekstensi editor:
 
 ---
 
+## 🧪 Menjalankan Test Otomatis (Smoke Tests)
+
+Aplikasi punya test suite browser yang memverifikasi load, pergantian produk, kustomisasi warna, resize, CTA, serta kedua jalur kegagalan (WebGL & CDN). Test berjalan di Google Chrome yang sudah terpasang di komputer.
+
+```bash
+npm install   # sekali — hanya mengunduh playwright-core, tanpa browser
+npm test
+```
+
+Hasil terverifikasi (2026-11-16): **7 passed, 0 failed**. Detail skenario ada di [`docs/testing/TEST_PLAN.md`](docs/testing/TEST_PLAN.md).
+
+> Catatan: `npm install` hanya dibutuhkan untuk tooling test. Aplikasi tetap berjalan zero-build lewat `python3 -m http.server 8000`.
+
+---
+
 ## 📁 Struktur Repositori (Repository Structure)
 
 ```
 web3d-product-showcase/
 ├── index.html              # Aplikasi lengkap (HTML5, CSS3, dan skrip Three.js)
+├── package.json            # Manifest khusus tooling test (aplikasi tetap zero-build)
 ├── README.md               # Dokumentasi utama dan panduan cepat proyek
+├── tests/                  # Smoke test browser (node:test + playwright-core)
+│   ├── server.js           # Server statis tanpa dependency untuk test
+│   └── smoke.test.js       # 7 kasus smoke test
 └── docs/                   # Dokumentasi produk, arsitektur, QA, security, audit, dan task management
     ├── PRD.md              # Product Requirement Document (PRD)
     ├── ARCHITECTURE.md     # Spesifikasi arsitektur sistem & rendering Three.js

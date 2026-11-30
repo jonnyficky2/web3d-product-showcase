@@ -15,7 +15,7 @@
 - **Affected modules:** `index.html`
 - **Expected files:** `index.html`
 - **Implementation Guidance:** Update only the active product's color materials and keep swatch ARIA state synchronized.
-- **Acceptance criteria:** Active product materials update and swatch state changes; evidence `index.html:251-258`.
+- **Acceptance criteria:** Active product materials update and swatch state changes; evidence `index.html:291-296`.
 - **Testing requirements:** Click all swatches for each product.
 - **Definition of Done:** Source evidence exists; automated test is pending.
 - **Execution notes:** Implemented.

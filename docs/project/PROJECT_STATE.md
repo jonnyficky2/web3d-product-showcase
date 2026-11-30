@@ -1,6 +1,6 @@
 # Project State
 
-**Last verified:** 2026-11-09
+**Last verified:** 2026-11-16
 
 ## Current status
 
@@ -16,16 +16,18 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - OrbitControls with damping, zoom limits, pan, and polar limits.
 - Auto-rotation cooldown after interaction.
 - Responsive DOM overlay and mailto CTA.
+- WebGL and module-load fallback, verified in Google Chrome on 2026-11-16 (TASK-001).
+- Browser smoke test suite covering load, product switching, colour swatches, resize, CTA generation, and both failure paths (TASK-003). Run with `npm test`.
 
 ## Incomplete or pending
 
-- WebGL and module-load fallback (implemented; browser verification pending).
 - Adaptive low-end performance strategy.
 - Loading state.
 - Snapshot export.
-- Automated tests, linting, and CI.
+- CI workflow for the test suite.
 - Production dependency migration, deployment configuration, and security headers. ADR-002 now defines the strategy; implementation remains pending.
 - Smooth camera tween between products.
+- Runtime performance measurements on real low-tier mobile hardware (TASK-006).
 
 ## Known risks
 
@@ -33,11 +35,11 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - Continuous rendering with DPR up to 2 and 2048 shadow map.
 - Reduced-motion preference does not disable JavaScript auto-rotation.
 - No lifecycle disposal path.
-- Legacy documentation claims were reconciled on 2026-11-09; runtime/device verification remains explicitly pending.
+- The test suite drives the installed Google Chrome only; Firefox, Safari, and Edge remain unverified.
+- Legacy documentation claims were reconciled on 2026-11-09; browser verification landed on 2026-11-16 and is limited to Chrome.
 
 ## Current priorities
 
-1. Verify TASK-001 in a browser with WebGL disabled and CDN/module failure.
-2. Complete TASK-006 browser/device measurements, then define and implement the performance budget/tuning tasks.
-3. Establish browser smoke tests and dependency governance.
-4. Complete browser/device verification for TASK-001 and TASK-006.
+1. Complete TASK-006 browser/device measurements, then define and implement the performance budget/tuning tasks.
+2. Establish a CI workflow that runs `npm ci && npm test` on a runner with Chrome installed.
+3. Verify the remaining browser matrix (Firefox, Safari, Edge) when tooling allows.

@@ -15,7 +15,7 @@
 - **Affected modules:** `index.html`
 - **Expected files:** `index.html`
 - **Implementation Guidance:** Update scene visibility, DOM content, pressed state, and CTA from one product transition path.
-- **Acceptance criteria:** `updateProduct` updates scene and DOM; evidence `index.html:235-250`.
+- **Acceptance criteria:** `updateProduct` updates scene and DOM; evidence `index.html:275-290`.
 - **Testing requirements:** Manually select all three tabs.
 - **Definition of Done:** Source evidence exists; automated test is pending.
 - **Execution notes:** Implemented; camera target currently snaps.

@@ -15,7 +15,7 @@
 - **Affected modules:** `index.html`
 - **Expected files:** `index.html`
 - **Implementation Guidance:** Preserve the browser-only scene setup and keep renderer initialization explicit.
-- **Acceptance criteria:** Renderer, camera, lighting, floor, and animation loop exist; source evidence is `index.html:106-137` and `266-275`.
+- **Acceptance criteria:** Renderer, camera, lighting, floor, and animation loop exist; source evidence is `index.html:137-177` and `index.html:305-315`.
 - **Testing requirements:** Browser load over HTTP; verify canvas and no initialization error.
 - **Definition of Done:** Source evidence recorded; no automated browser test exists.
 - **Execution notes:** Implemented in the current source.

@@ -15,7 +15,7 @@
 - **Affected modules:** `index.html`
 - **Expected files:** `index.html`
 - **Implementation Guidance:** Keep damping and limits explicit; coordinate manual controls with the idle rotation timer.
-- **Acceptance criteria:** Controls and idle loop exist; evidence `index.html:219-275`.
+- **Acceptance criteria:** Controls and idle loop exist; evidence `index.html:259-266`, `index.html:305-315`.
 - **Testing requirements:** Drag, zoom, pan, release, and observe cooldown in a browser.
 - **Definition of Done:** Source evidence exists; device profiling is pending.
 - **Execution notes:** Implemented; JS reduced-motion handling remains separate.

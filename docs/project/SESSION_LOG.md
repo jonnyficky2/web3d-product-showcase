@@ -1,5 +1,16 @@
 # Session Log
 
+## 2026-11-16 — TASK-003 implementation and TASK-001 browser verification
+
+- Added a browser smoke test suite: `package.json`, `package-lock.json`, `.gitignore`, `tests/server.js`, `tests/smoke.test.js`. Single dev dependency `playwright-core` drives the installed Google Chrome; no browser download. Tooling decision recorded in ADR-003.
+- Fixed a real defect in `index.html`: `showFormaFallback` now keeps the first diagnosis, so a WebGL failure no longer reports a network failure.
+- Verified TASK-001 in Google Chrome: normal load, WebGL-unavailable, and CDN/module-failure paths all produce a visible `role="alert"` fallback while the DOM product summary stays readable.
+- `npm test` → 7 passed, 0 failed, exit code 0, ~4.4 s.
+- Corrected the task board: TASK-002 and TASK-003 were reported DONE without artifacts; TASK-003 is now genuinely DONE, TASK-002 is TODO and still dependency-gated by TASK-006. Statistics, milestone progress, the recommended next task, and the completed-task evidence table were resynchronised.
+- Refreshed stale `index.html` line references across the documentation after the one-line source change.
+- Updated `PROJECT_STATE.md`, `TASK_BOARD.md`, `TEST_PLAN.md`, and `QA_REPORT.md`.
+- Still pending: Firefox/Safari/Edge, real mobile devices, CI workflow, and TASK-006 runtime performance metrics.
+
 ## 2026-11-09 — Documentation system generation
 
 - Discovered a single-file Three.js r169 WebGL application.

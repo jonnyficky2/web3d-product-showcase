@@ -15,7 +15,7 @@
 - **Affected modules:** `index.html`
 - **Expected files:** `index.html`
 - **Implementation Guidance:** Keep product builders procedural and register visibility state in one product collection.
-- **Acceptance criteria:** Three product groups are created and registered; evidence `index.html:153-215`.
+- **Acceptance criteria:** Three product groups are created and registered; evidence `index.html:193-250`.
 - **Testing requirements:** Browser inspection confirms each product can be selected.
 - **Definition of Done:** All three groups exist with source evidence.
 - **Execution notes:** Implemented in the current source.

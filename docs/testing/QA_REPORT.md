@@ -1,19 +1,30 @@
 # QA Report
 
-**Date:** 2026-11-09
+**Date:** 2026-11-16
 
 ## Scope
 
-Static repository inspection and source-level verification. Browser interaction, FPS, shader compilation, and device compatibility were not measured in this environment.
+Browser smoke verification in installed Google Chrome (headless), driven by `playwright-core` through Node's built-in test runner. Command: `npm test`.
+
+The application was served over HTTP from the repository root by `tests/server.js`.
 
 ## Results
 
 - Source structure: pass, single entry point identified.
-- Dependency manifest: not applicable; none exists.
-- Automated tests: not available.
-- Local HTTP server: documented but socket binding was blocked in the audit sandbox.
-- WebGL runtime: not executed in a browser harness.
+- Dependency manifest: pass — `package.json` exists and contains one dev dependency (`playwright-core`); the application runtime remains zero-build.
+- Automated tests: pass — 7 passed, 0 failed, exit code 0, ~4.4 s.
+- Local HTTP server: pass — the test server serves the app on `127.0.0.1`.
+- WebGL runtime: pass — WebGL2 context available, scene renders, `#stage canvas` present.
+- WebGL failure path: pass — fallback visible with `role="alert"`, message `3D preview is unavailable because WebGL could not be initialized. Enable hardware acceleration and reload the page.`, DOM product summary still readable.
+- CDN/module failure path: pass — fallback visible with `role="alert"`, message `The 3D preview could not load. Check your connection, enable WebGL, and reload the page.`
+- Product switching, colour swatches, resize, and CTA generation: pass.
+- CI execution: not applicable — no workflow is configured.
+- Firefox, Safari, Edge, real iOS/Android devices, reduced-motion, and CPU/GPU throttling: not executed in this environment.
+
+## Defect found and fixed during this run
+
+The generic module-failure message overwrote the specific WebGL diagnosis, so a user with hardware acceleration disabled was told to check their network connection. `showFormaFallback` in `index.html` now keeps the first diagnosis. Both paths are now distinguishable and asserted by the suite.
 
 ## QA conclusion
 
-The project is not fully release-verified. Manual browser validation of the implemented fallback and runtime/device profiling remain required.
+The implemented fallback paths and the core interaction contracts are browser-verified in Google Chrome. The project is still not fully release-verified: the remaining browser matrix, real-device performance measurements (TASK-006), and CI execution remain outstanding.

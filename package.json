@@ -1,0 +1,14 @@
+{
+  "name": "forma-web3d-product-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Forma - interactive Three.js product showcase. The application runtime stays zero-build; this manifest only provides dev-only browser test tooling.",
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

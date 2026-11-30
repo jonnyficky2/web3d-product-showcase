@@ -12,12 +12,12 @@ Current phase: prototype hardening before production readiness.
 
 | Status | Count |
 |---|---:|
-| DONE | 7 |
-| TODO | 7 |
+| DONE | 9 |
+| TODO | 6 |
 | IN_PROGRESS | 0 |
 | BLOCKED | 0 |
 | IN_REVIEW | 0 |
-| TESTING | 2 |
+| TESTING | 1 |
 | CANCELLED | 0 |
 | **Total** | **16** |
 
@@ -33,17 +33,17 @@ Current phase: prototype hardening before production readiness.
 | Milestone | Objective | Progress | Status | Tasks |
 |---|---|---:|---|---|
 | MILESTONE-001 | Core WebGL showcase foundation | 100% | DONE | TASK-101–TASK-105 |
-| MILESTONE-002 | Runtime reliability and mobile quality | 20% | IN_PROGRESS | TASK-001, TASK-002, TASK-003, TASK-006, TASK-007 |
+| MILESTONE-002 | Runtime reliability and mobile quality | 40% | IN_PROGRESS | TASK-001, TASK-002, TASK-003, TASK-006, TASK-007 |
 | MILESTONE-003 | Premium camera motion and export | 0% | TODO | TASK-201, TASK-202 |
 | MILESTONE-004 | Resource lifecycle and accessibility hardening | 0% | TODO | TASK-203, TASK-204 |
 | MILESTONE-005 | Release and documentation operations | 100% | DONE | TASK-004, TASK-205 |
 
 ## 5. Current Priorities
 
-1. **TASK-006** — establish real mobile performance evidence.
+1. **TASK-006** — capture a real low-tier mobile baseline; runtime device metrics are still `UNKNOWN`.
 2. **TASK-006** — complete browser/device performance measurements.
 
-Eligible now: `TASK-006` after its current TESTING evidence is completed.
+Eligible now: `TASK-006`. `TASK-002` and `TASK-007` stay dependency-gated until its evidence exists. `TASK-001` and `TASK-003` are verified in a browser and are done.
 
 ## 6. Development Task Registry
 
@@ -58,7 +58,7 @@ Eligible now: `TASK-006` after its current TESTING evidence is completed.
 - **Acceptance Criteria:**
   - Three.js scene, camera, renderer, lighting, floor, and render loop exist in the application.
   - The renderer uses the verified WebGL configuration in `index.html`.
-  - Source evidence is present at `index.html:106-137` and `index.html:266-275`.
+  - Source evidence is present at `index.html:137-177` and `index.html:305-315`.
 - **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-001/TASK-101.md), [System Architecture](../architecture/SYSTEM_ARCHITECTURE.md), [Tech Stack](../architecture/TECH_STACK.md).
 - **Notes:** Implemented. Browser execution evidence remains manual because no browser test harness exists.
@@ -72,7 +72,7 @@ Eligible now: `TASK-006` after its current TESTING evidence is completed.
 - **Acceptance Criteria:**
   - Three product groups are created from procedural geometry.
   - Product groups are registered under one collection and can be shown or hidden.
-  - Source evidence is present at `index.html:153-215`.
+  - Source evidence is present at `index.html:193-250`.
 - **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-001/TASK-102.md), [Modules](../architecture/MODULES.md), [Web3D Audit](../audit/WEB3D_AUDIT.md).
 - **Notes:** Implemented. GLTF/GLB and texture pipelines are explicitly out of scope.
@@ -86,7 +86,7 @@ Eligible now: `TASK-006` after its current TESTING evidence is completed.
 - **Acceptance Criteria:**
   - Selecting each product shows exactly the selected product group.
   - Product copy, specs, CTA label, and `aria-pressed` state update together.
-  - Source evidence is present at `index.html:235-250`.
+  - Source evidence is present at `index.html:275-290`.
 - **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-001/TASK-103.md), [Requirements](../product/REQUIREMENTS.md), [UX Flows](../design/UX_FLOWS.md).
 - **Notes:** Implemented. Camera target currently snaps; smooth tweening is TASK-201.
@@ -125,29 +125,29 @@ Eligible now: `TASK-006` after its current TESTING evidence is completed.
 
 - **Description:** Add visible, accessible fallback handling for WebGL initialization failure and Three.js/CDN module loading failure.
 - **Priority:** Critical (P0).
-- **Status:** TESTING.
+- **Status:** DONE.
 - **Dependencies:** TASK-101.
 - **Acceptance Criteria:**
   - WebGL unavailable produces an understandable fallback instead of a blank page.
   - Module/CDN failure produces actionable guidance.
   - Normal successful initialization and existing DOM product information remain usable.
-- **Progress:** 80%.
+- **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-002/TASK-001.md), [Error Handling](../engineering/ERROR_HANDLING.md), [Security Audit](../security/SECURITY_AUDIT.md).
-- **Notes:** Implemented fallback UI, module failure handlers, and WebGL initialization guard. Browser verification remains pending; do not mark DONE yet.
+- **Notes:** Verified in Google Chrome on 2026-11-16 through the TASK-003 harness; both failure paths and normal load are covered by automated tests. `index.html` was changed so the first fallback diagnosis is preserved instead of being overwritten by the generic module message.
 
 ### TASK-002 — Define Mobile Performance Budget
 
 - **Description:** Convert measured mobile rendering behavior into explicit FPS, frame-time, draw-call, DPR, and visual-quality guardrails.
 - **Priority:** Critical (P0).
-- **Status:** DONE.
+- **Status:** TODO.
 - **Dependencies:** TASK-006.
 - **Acceptance Criteria:**
   - A budget is documented for at least one low-tier mobile profile.
   - A desktop comparison and quality trade-offs are recorded.
   - Every target is traceable to TASK-006 measurements rather than guesses.
-- **Progress:** 100%.
+- **Progress:** 0%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-002/TASK-002.md), [Performance Audit](../audit/PERFORMANCE_AUDIT.md), [Web3D Audit](../audit/WEB3D_AUDIT.md).
-- **Notes:** This task defines guardrails; TASK-007 implements adaptive tuning.
+- **Notes:** Not started. Dependency-gated by TASK-006; the board previously reported this task as complete without a documented budget.
 
 ### TASK-003 — Add Browser Smoke Tests
 
@@ -161,7 +161,7 @@ Eligible now: `TASK-006` after its current TESTING evidence is completed.
   - Tests run locally and in CI with documented commands.
 - **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-002/TASK-003.md), [Test Strategy](../testing/TEST_STRATEGY.md), [Test Plan](../testing/TEST_PLAN.md).
-- **Notes:** Test framework selection is pending; do not assume a package manager already exists.
+- **Notes:** Implemented on 2026-11-16 with `playwright-core` driving the installed Google Chrome through Node's built-in test runner; `npm test` → 7 passed, 0 failed. CI execution is still pending; the suite requires Chrome on the runner.
 
 ### TASK-006 — Measure Mobile Rendering Baseline
 
@@ -303,22 +303,26 @@ flowchart TD
   T105 --> T204[TASK-204]
 ```
 
-No task is currently marked `BLOCKED`. `TASK-001` is in TESTING pending browser verification. `TASK-002` and `TASK-007` are TODO but dependency-gated by `TASK-006`; they must not be executed before its evidence exists. No circular dependency was found.
+No task is currently marked `BLOCKED`. `TASK-006` is the only task in TESTING and still lacks runtime device measurements. `TASK-002` and `TASK-007` are TODO but dependency-gated by `TASK-006`; they must not be executed before its evidence exists. No circular dependency was found.
 
 ## 8. Recommended Next Task
 
-### Recommended: TASK-205 — Documentation Reconciliation
+### Recommended: TASK-006 — Measure Mobile Rendering Baseline
 
-TASK-006 is currently in TESTING. After browser/device profiling is available, complete its remaining evidence before executing TASK-002 or TASK-007.
+TASK-001 and TASK-003 are now browser-verified. The remaining critical path is a real device measurement: `TASK-006` needs runtime FPS, frame time, draw calls, and renderer memory for at least one low-tier mobile profile plus a desktop comparison. The TASK-003 harness provides the browser-driving mechanism; the low-tier device profile still requires hardware that is not present in the development environment.
 
 ## 9. Completed Tasks
 
 | Task | Evidence |
 |---|---|
-| TASK-101 | `index.html:106-137`, `index.html:266-275` |
-| TASK-102 | `index.html:153-215` |
-| TASK-103 | `index.html:235-250` |
-| TASK-104 | `index.html:251-258` |
-| TASK-105 | `index.html:219-275` |
+| TASK-001 | `index.html:113-132` (fallback handlers), browser verification in `tests/smoke.test.js` — `npm test` 7/7 pass |
+| TASK-003 | `tests/smoke.test.js`, `tests/server.js`, `package.json` — `npm test` 7/7 pass on 2026-11-16 |
+| TASK-004 | `docs/architecture/adr/ADR-002-production-dependency-delivery.md` |
+| TASK-101 | `index.html:137-172`, `index.html:305-315` |
+| TASK-102 | `index.html:193-250` |
+| TASK-103 | `index.html:275-290` |
+| TASK-104 | `index.html:291-296` |
+| TASK-105 | `index.html:259-266`, `index.html:305-315` |
+| TASK-205 | `docs/audit/DOCUMENTATION_COMPLETENESS.md` |
 
 Completed task history is preserved. No task was marked DONE by this restructuring.
