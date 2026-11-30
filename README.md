@@ -14,9 +14,9 @@
 
 - **🕹️ 360° Smooth Orbit Controls:** Navigasi kamera spasial dengan inersia (*damping*), pembatas jarak (*clamped zoom*), dan batas sudut elevasi agar kamera tidak menembus lantai panggung.
 - **📦 Multi-Product Switcher:** Eksplorasi 3 lini produk perangkat keras premium secara instan:
-  - **01. Sonic One:** Smart Speaker dengan grille 360° audio spasial.
-  - **02. Studio Arc:** Over-ear Headphone ergonomis dengan headband Catmull-Rom dan acoustic plates.
-  - **03. Form Watch:** Smartwatch kontemporer dengan layar digital berpendar (*emissive display*) dan tali silikon bertekstur.
+  - **01. Forma One:** Speaker 360° dengan grille melingkar, baterai 18 jam, dan rating IP67. Acuan bentuk: B&O Beosound A1.
+  - **02. Forma Arc:** Over-ear dengan headband Catmull-Rom, driver 40 mm, ANC adaptif, dan 30 jam pemakaian. Acuan bentuk: AirPods Max / Sony WH-1000XM5.
+  - **03. Forma Watch:** Smartwatch dengan layar OLED always-on, tahan air 50 m, dan baterai 18 jam. Acuan bentuk: Apple Watch.
 - **🎨 Real-Time Material & Color Customizer:** Pergantian varian warna fisik (*Sand*, *Slate*, dan *Rose*) secara instan pada material PBR (*Physically Based Rendering*) dengan pantulan *clearcoat* dinamis.
 - **💡 Studio Lighting & Soft Shadows:** Konfigurasi pencahayaan studio dengan key, rim, fill, dan ambient light serta bayangan lembut (*PCFSoftShadowMap* 2048x2048).
 - **⏱️ Intelligent Idle Auto-Rotate:** Produk berputar secara otomatis dan halus saat dalam kondisi diam, berhenti seketika saat disentuh, dan berlanjut kembali setelah jeda *cooldown*.

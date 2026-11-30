@@ -11,8 +11,11 @@
 
 ## 1. Spesifikasi Produk Lengkap (Product Line-up)
 
-### 1. Sonic One — Smart Speaker
+> **Catatan kredibilitas:** Forma adalah merek fiktif. Bentuk dan angka yang tampil di UI mengacu pada produk nyata yang disebut sebagai *acuan bentuk*; dimensi, berat, dan angka internal lain di dokumen ini adalah target desain konsep, bukan hasil pengukuran.
+
+### 1. Forma One — 360° Speaker
 - **Seri:** 01 · Audio
+- **Acuan bentuk:** B&O Beosound A1 (speaker portabel 360°).
 - **Desain:** Silinder minimalis, bold grille audio, vertical tactile buttons, bottom weighted.
 - **Material:**
   - Matte Polycarbonate Premium
@@ -26,7 +29,7 @@
   - Rose (`#a56768`): Stylish terracotta
 - **Fitur Hardware:**
   - Sistem Speaker 360° Spatial (multi-driver, passive bass)
-  - Baterai 24 jam (Lithium 8,000mAh, fast charging USB-C)
+  - Baterai 18 jam (Lithium 8,000mAh, fast charging USB-C)
   - Sertifikasi IP67 Waterproof
   - Panel kontrol sentuh dan tombol taktil di upper deck
   - Dual far-field microphones (voice assistant ready)
@@ -36,8 +39,9 @@
   - Support lossless streaming (AirPlay 2, Bluetooth 5.3, USB Audio)
 - **Packaging:** Recycled kraft box, protective foam, quick guide, USB-C charging cable.
 
-### 2. Studio Arc — Over-Ear Headphones
+### 2. Forma Arc — Over-Ear Headphones
 - **Seri:** 02 · Audio
+- **Acuan bentuk:** AirPods Max / Sony WH-1000XM5.
 - **Desain:** Dynamic Catmull-Rom headband, floating earcup, magnetic cushion pad swap.
 - **Material:**
   - CNC Aluminum Earplate (anodized finish)
@@ -53,7 +57,7 @@
   - Dynamic 40 mm drivers (tuned for punchy bass and sparkling detail)
   - Active Noise Cancelling (ANC) Hybrid, 4-mic array
   - Adaptive Transparency Mode
-  - 38 jam pemakaian (900mAh cell), fast charge (10 mnt = 7 jam play)
+  - 30 jam pemakaian (900mAh cell), fast charge (10 mnt = 7 jam play)
   - Bluetooth 5.3/Multi-device Switch
   - Integrated digital DAC (USB-C audio)
   - Touch gesture: Tap/slide untuk volume & skip
@@ -62,8 +66,9 @@
   - Sensitivitas: 108dB/mW
   - Frequency: 18Hz–22kHz
 
-### 3. Form Watch — Premium Smartwatch
+### 3. Forma Watch — Smartwatch
 - **Seri:** 03 · Wearable
+- **Acuan bentuk:** Apple Watch.
 - **Desain:** Rounded rectangle, CNC stainless steel case, full-glass AMOLED, integrated soft touch strap.
 - **Material:**
   - 316L Stainless Steel
@@ -77,12 +82,12 @@
   - Rose (`#a56768`): Rose mist
 - **Fitur Hardware:**
   - AMOLED Always-on Display (326ppi, 800 nits peak)
-  - Battery life: 7 hari typical use (LiPo 320mAh)
+  - Battery life: 18 jam typical use (LiPo 320mAh)
   - Layar sentuh Gorilla Glass
-  - Water resistant 5ATM (swim proof)
+  - Water resistant 50 m / 5 ATM (swim proof)
   - 24/7 Heart Rate, SpO2, Sleep & Stress Monitor
   - Built-in GNSS (GPS, GLONASS, Galileo)
-  - 5 ATM, Wireless payment (NFC-ready), Notification bridge (iOS/Android), Customizable watchface
+  - 50 m / 5 ATM, Wireless payment (NFC-ready), Notification bridge (iOS/Android), Customizable watchface
 
 ---
 
@@ -105,13 +110,13 @@ Material dan tone pada setiap produk diadaptasi dengan clearcoat PBR serta multi
 
 **2. Pre-order Langsung / Buy Now:**
 - Setiap produk menampilkan CTA button berbeda:
-    - **Sonic One Speaker & Form Watch:** "Pre-order"
-    - **Studio Arc Headphones:** "Buy now" (launch ready stock)
+    - **Forma One & Forma Watch:** "Pre-order"
+    - **Forma Arc Headphones:** "Buy now" (launch ready stock)
 
 **3. CTA — Satu Klik Email Order:**
 - Klik tombol akan membuka aplikasi email default user via protokol `mailto:`
     - Alamat: hello@forma.example
-    - Template subject: `Order <Nama Produk+Varian>` (ex: "Order Studio Arc - Slate")
+    - Template subject: `Order <Nama Produk+Varian>` (ex: "Order Forma Arc - Slate")
     - Body email auto-prefill (opsional, versi lanjutan):
       - Nama, alamat, no. telp, varian warna yang dipilih
 

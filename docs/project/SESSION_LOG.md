@@ -1,5 +1,14 @@
 # Session Log
 
+## 2026-11-30 — Product direction clarity (fictional brand, real-form references)
+
+- Renamed the lineup to one brand voice: `Forma One` (360° speaker), `Forma Arc` (over-ear), `Forma Watch` (smartwatch). Replaces Sonic One / Studio Arc / Form Watch.
+- Aligned UI copy and specs to real reference products: One → B&O Beosound A1 (18 h, IP67), Arc → AirPods Max / WH-1000XM5 (40 mm, 30 h, adaptive ANC), Watch → Apple Watch (OLED always-on, 50 m, 18 h). Removed the implausible "24 h battery" desk speaker and "7 days" watch claims.
+- Not a real-brand showcase: no logos, no affiliation, no purchase links. Brand stays fictional to avoid trade-dress and trademark exposure while still reading as a real product.
+- Updated `index.html` (tabs, initial copy, product registry, mailto subject), `tests/smoke.test.js` (4 assertions), `README.md`, `docs/PRD.md`, `docs/USER_FLOW.md`, `docs/TASKBOARD.md`, and the TASK-001 evidence note. Historical session entries keep the old names.
+- `npm test` → 7 passed, 0 failed, ~3.6 s.
+- No task status changed; TASK-006 remains the only TESTING task.
+
 ## 2026-11-16 — TASK-003 implementation and TASK-001 browser verification
 
 - Added a browser smoke test suite: `package.json`, `package-lock.json`, `.gitignore`, `tests/server.js`, `tests/smoke.test.js`. Single dev dependency `playwright-core` drives the installed Google Chrome; no browser download. Tooling decision recorded in ADR-003.

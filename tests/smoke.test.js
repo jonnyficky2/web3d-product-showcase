@@ -49,7 +49,7 @@ test("renders the WebGL scene and keeps the DOM product summary usable", async (
     await page.waitForSelector("#stage canvas");
     assert.equal(await fallbackVisible(page), false, "fallback must stay hidden on a normal load");
     assert.equal(await page.locator("#stage canvas").count(), 1);
-    assert.match(await page.locator("#product-title").innerText(), /Sonic\s*One/);
+    assert.match(await page.locator("#product-title").innerText(), /Forma\s*One/);
     assert.equal(await page.locator(".product-tab").first().getAttribute("aria-pressed"), "true");
     assert.equal(await page.locator(".swatch").first().getAttribute("aria-pressed"), "true");
   } finally {
@@ -61,9 +61,9 @@ test("switches between all three products and updates copy, specs and CTA", asyn
   const { context, page } = await openApp();
   try {
     const expected = [
-      { tab: 0, title: /Sonic\s*One/, category: "Series 01 · Audio", cta: "Pre-order" },
-      { tab: 1, title: /Studio\s*Arc/, category: "Series 02 · Audio", cta: "Buy now" },
-      { tab: 2, title: /Form\s*Watch/, category: "Series 03 · Wearable", cta: "Pre-order" },
+      { tab: 0, title: /Forma\s*One/, category: "Series 01 · Audio", cta: "Pre-order" },
+      { tab: 1, title: /Forma\s*Arc/, category: "Series 02 · Audio", cta: "Buy now" },
+      { tab: 2, title: /Forma\s*Watch/, category: "Series 03 · Wearable", cta: "Pre-order" },
     ];
     for (const { tab, title, category, cta } of expected) {
       await page.locator(".product-tab").nth(tab).click();
@@ -84,7 +84,7 @@ test("generates a product-specific mailto CTA", async () => {
   try {
     await page.locator(".product-tab").nth(2).click();
     const href = await page.locator("#buy-button").getAttribute("href");
-    assert.match(href, /^mailto:hello@forma\.example\?subject=Order%20Form%20Watch/);
+    assert.match(href, /^mailto:hello@forma\.example\?subject=Order%20Forma%20Watch/);
   } finally {
     await context.close();
   }
@@ -132,7 +132,7 @@ test("TASK-001: shows an accessible fallback when WebGL is unavailable", async (
     const message = await page.locator("#runtime-fallback-message").innerText();
     assert.match(message, /WebGL/i);
     assert.doesNotMatch(message, /connection/i, "a WebGL failure must not be reported as a network failure");
-    assert.match(await page.locator("#product-title").innerText(), /Sonic\s*One/, "DOM product information must stay readable");
+    assert.match(await page.locator("#product-title").innerText(), /Forma\s*One/, "DOM product information must stay readable");
   } finally {
     await context.close();
   }

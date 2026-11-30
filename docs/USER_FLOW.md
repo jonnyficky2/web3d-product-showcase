@@ -42,12 +42,12 @@ Tujuan utama alur ini adalah memberikan pengalaman eksplorasi produk yang imersi
 1. **Akses URL:** Pengguna membuka tautan showcase web melalui peramban desktop atau mobile.
 2. **Pemuatan Panggung 3D:**
    - Kanvas WebGL diinisialisasi dari geometri procedural tanpa local model/texture assets; durasi loading aktual belum diukur.
-   - Produk default (**Sonic One Speaker**) muncul di tengah panggung dengan material bawaan (Sand `#c5a982`).
+   - Produk default (**Forma One** speaker) muncul di tengah panggung dengan material bawaan (Sand `#c5a982`).
    - Lampu studio menyoroti detail bodi produk, menciptakan bayangan lembut pada lantai panggung.
 3. **Auto-Rotate Indikator:**
    - Panggung berputar secara perlahan dan halus pada sumbu Y (kecepatan $0.22 \text{ rad/s}$).
    - Status visual `"Interactive preview"` dengan indikator hijau di pojok kiri atas menginformasikan bahwa objek dapat digerakkan secara langsung.
-   - UI overlay menampilkan teks produk, spesifikasi utama (360° Spatial Sound, 24 h Battery, IP67 Waterproof), dan panel pemilih warna.
+   - UI overlay menampilkan teks produk, spesifikasi utama (360° Spatial Sound, 18 h Playtime, IP67 Dust & water), dan panel pemilih warna.
 
 ### Tahap 2: 3D Spatial Exploration (360° Navigation)
 1. **Interaksi Pengguna Dimulai:**
@@ -63,9 +63,9 @@ Tujuan utama alur ini adalah memberikan pengalaman eksplorasi produk yang imersi
 ### Tahap 3: Product Switching (Koleksi Produk)
 1. **Aksi Pengguna:**
    - Pengguna mengklik salah satu tombol switcher angka di sisi kiri layar:
-     - `01` $\rightarrow$ Sonic One (Speaker Silinder)
-     - `02` $\rightarrow$ Studio Arc (Headphone Over-Ear)
-     - `03` $\rightarrow$ Form Watch (Smartwatch Premium)
+     - `01` $\rightarrow$ Forma One (Speaker Silinder)
+     - `02` $\rightarrow$ Forma Arc (Headphone Over-Ear)
+     - `03` $\rightarrow$ Forma Watch (Smartwatch)
 2. **Respon Sistem:**
    - **Visibilitas 3D:** Model 3D sebelumnya disembunyikan, dan model produk yang baru langsung ditampilkan.
    - **Penyesuaian Kamera Spasial:** Ketinggian titik fokus kamera (`controls.target`) disesuaikan secara otomatis (misal: naik ke $Y = 1.45$ saat beralih ke headphone agar headband dan earcup berada tepat di tengah pandangan).
@@ -73,7 +73,7 @@ Tujuan utama alur ini adalah memberikan pengalaman eksplorasi produk yang imersi
      - Kategori seri diperbarui (contoh: `"Series 02 · Audio"`).
      - Judul produk diperbarui secara instan dengan efek tipografi responsif.
      - Deskripsi produk menampilkan narasi desain terkait.
-     - Blok spesifikasi diperbarui dengan data perangkat keras yang relevan (misal: 40 mm Drivers, 38 h Battery, ANC Adaptive).
+     - Blok spesifikasi diperbarui dengan data perangkat keras yang relevan (misal: 40 mm Drivers, 30 h Playtime, ANC Adaptive).
    - **Sinkronisasi Status Pembelian:** Label tombol aksi diperbarui secara kontekstual (misal menjadi `"Buy now"` untuk headphone atau `"Pre-order"` untuk produk seri lainnya).
    - **Reset Palet:** Pilihan warna dikembalikan ke warna standar pertama (Sand), dan rotasi otomatis diberi jeda *cooldown* selama 1200 ms.
 
@@ -95,7 +95,7 @@ Tujuan utama alur ini adalah memberikan pengalaman eksplorasi produk yang imersi
    - Pengguna menekan tombol aksi utama (`Pre-order` / `Buy now`).
 2. **Respon Sistem:**
    - Klien membuka aplikasi email bawaan pengguna (*default mail client*) melalui protokol `mailto:hello@forma.example`.
-   - Subjek email terisi secara otomatis sesuai produk yang sedang aktif (contoh: `subject=Order%20Sonic%20One` atau `subject=Order%20Studio%20Arc`).
+   - Subjek email terisi secara otomatis sesuai produk yang sedang aktif (contoh: `subject=Order%20Forma%20One` atau `subject=Order%20Forma%20Arc`).
    - Membuka kanal komunikasi langsung antara calon pembeli dengan tim penjualan Forma.
 
 ---

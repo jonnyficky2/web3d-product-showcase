@@ -1,6 +1,6 @@
 # Project State
 
-**Last verified:** 2026-11-16
+**Last verified:** 2026-11-30
 
 ## Current status
 
@@ -12,6 +12,7 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 
 - Three.js WebGL renderer and procedural scene.
 - Three product variants with visibility switching.
+- Product lineup aligned to real-form references with honest specs on 2026-11-30 (Forma One / Arc / Watch; fictional brand, no affiliation).
 - PBR-style materials and three color swatches.
 - OrbitControls with damping, zoom limits, pan, and polar limits.
 - Auto-rotation cooldown after interaction.

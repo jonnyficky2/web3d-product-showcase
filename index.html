@@ -76,18 +76,18 @@
     </header>
     <div class="status"><span class="status-dot"></span>Interactive preview</div>
     <nav class="product-switcher" id="collection" aria-label="Pilih produk">
-      <button class="product-tab" type="button" data-product="speaker" aria-label="Pilih Sonic One" aria-pressed="true">01</button>
-      <button class="product-tab" type="button" data-product="headphones" aria-label="Pilih Studio Arc" aria-pressed="false">02</button>
-      <button class="product-tab" type="button" data-product="watch" aria-label="Pilih Form Watch" aria-pressed="false">03</button>
+      <button class="product-tab" type="button" data-product="speaker" aria-label="Pilih Forma One" aria-pressed="true">01</button>
+      <button class="product-tab" type="button" data-product="headphones" aria-label="Pilih Forma Arc" aria-pressed="false">02</button>
+      <button class="product-tab" type="button" data-product="watch" aria-label="Pilih Forma Watch" aria-pressed="false">03</button>
     </nav>
     <section class="product-copy" id="details" aria-labelledby="product-title">
       <div class="eyebrow" id="product-category">Series 01 · Audio</div>
-      <h1 id="product-title">Sonic<br />One.</h1>
-      <p class="description" id="product-description">Bentuk yang jernih. Suara yang memenuhi ruang. Putar produk untuk melihat detailnya.</p>
+      <h1 id="product-title">Forma<br />One.</h1>
+      <p class="description" id="product-description">Speaker 360° untuk satu ruangan. Suara merata dari segala arah, bukan hanya dari satu titik.</p>
       <div class="specs" id="product-specs">
         <div class="spec"><strong>360°</strong><span>Spatial sound</span></div>
-        <div class="spec"><strong>24 h</strong><span>Battery</span></div>
-        <div class="spec"><strong>IP67</strong><span>Waterproof</span></div>
+        <div class="spec"><strong>18 h</strong><span>Playtime</span></div>
+        <div class="spec"><strong>IP67</strong><span>Dust &amp; water</span></div>
       </div>
     </section>
     <aside class="controls-panel" aria-label="Kontrol produk">
@@ -97,7 +97,7 @@
         <button class="swatch" type="button" style="--swatch:#647f9e" data-color="#647f9e" aria-label="Warna slate" aria-pressed="false"></button>
         <button class="swatch" type="button" style="--swatch:#a56768" data-color="#a56768" aria-label="Warna rose" aria-pressed="false"></button>
       </div>
-      <a class="buy-button" id="buy-button" href="mailto:hello@forma.example?subject=Pre-order%20Sonic%20One"><span>Pre-order</span><span aria-hidden="true">↗</span></a>
+      <a class="buy-button" id="buy-button" href="mailto:hello@forma.example?subject=Order%20Forma%20One"><span>Pre-order</span><span aria-hidden="true">↗</span></a>
       <p class="hint">Drag untuk memutar · Scroll untuk zoom · Right-drag untuk pan</p>
     </aside>
     <section class="runtime-fallback" id="runtime-fallback" role="alert" aria-live="assertive" hidden>
@@ -249,9 +249,9 @@
         return { group, colorMaterials: [shell] };
       }
 
-      products.speaker = { ...createSpeaker(), category: "Series 01 · Audio", title: "Sonic<br>One.", description: "Bentuk yang jernih. Suara yang memenuhi ruang. Putar produk untuk melihat detailnya.", specs: [["360°", "Spatial sound"], ["24 h", "Battery"], ["IP67", "Waterproof"]], price: "Pre-order" };
-      products.headphones = { ...createHeadphones(), category: "Series 02 · Audio", title: "Studio<br>Arc.", description: "Kenyamanan sepanjang hari bertemu dengan suara yang detail dan imersif.", specs: [["40 mm", "Drivers"], ["38 h", "Battery"], ["ANC", "Adaptive"]], price: "Buy now" };
-      products.watch = { ...createWatch(), category: "Series 03 · Wearable", title: "Form<br>Watch.", description: "Ritme harian Anda, dirancang ulang dalam bentuk yang tenang dan presisi.", specs: [["AMOLED", "Always on"], ["7 days", "Battery"], ["5 ATM", "Water rating"]], price: "Pre-order" };
+      products.speaker = { ...createSpeaker(), category: "Series 01 · Audio", title: "Forma<br>One.", description: "Speaker 360° untuk satu ruangan. Suara merata dari segala arah, bukan hanya dari satu titik.", specs: [["360°", "Spatial sound"], ["18 h", "Playtime"], ["IP67", "Dust & water"]], price: "Pre-order" };
+      products.headphones = { ...createHeadphones(), category: "Series 02 · Audio", title: "Forma<br>Arc.", description: "Over-ear dengan driver 40 mm dan noise cancelling adaptif untuk perjalanan panjang.", specs: [["40 mm", "Drivers"], ["30 h", "Playtime"], ["ANC", "Adaptive"]], price: "Buy now" };
+      products.watch = { ...createWatch(), category: "Series 03 · Wearable", title: "Forma<br>Watch.", description: "Layar always-on, tahan air 50 m, dan baterai sehari penuh. Ritme harian tanpa distraksi.", specs: [["OLED", "Always on"], ["50 m", "Water resistant"], ["18 h", "Battery"]], price: "Pre-order" };
       Object.values(products).forEach((product) => { product.group.visible = false; stage.add(product.group); });
       products[activeProduct].group.visible = true;
       stage.position.y = 0.12;

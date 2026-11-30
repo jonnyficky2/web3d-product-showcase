@@ -37,7 +37,7 @@ Automated browser verification via `npm test` (see [TASK-003](TASK-003.md)):
 | Normal load | pass | `#stage canvas` present, fallback hidden, default tab/swatch state correct |
 | WebGL unavailable | pass | fallback visible, `role="alert"`, message `3D preview is unavailable because WebGL could not be initialized. Enable hardware acceleration and reload the page.` |
 | CDN/module load failure | pass | fallback visible, `role="alert"`, message `The 3D preview could not load. Check your connection, enable WebGL, and reload the page.` |
-| DOM product summary survives failure | pass | `#product-title` still reads `Sonic One.` while the fallback is shown |
+| DOM product summary survives failure | pass | `#product-title` still reads `Forma One.` while the fallback is shown |
 
 Command and full output: `npm test` → 7 passed, 0 failed, exit code 0 on 2026-11-16.
 
