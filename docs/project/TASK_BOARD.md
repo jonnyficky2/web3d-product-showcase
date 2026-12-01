@@ -12,8 +12,8 @@ Current phase: prototype hardening before production readiness.
 
 | Status | Count |
 |---|---:|
-| DONE | 12 |
-| TODO | 3 |
+| DONE | 13 |
+| TODO | 2 |
 | IN_PROGRESS | 0 |
 | BLOCKED | 0 |
 | IN_REVIEW | 0 |
@@ -35,7 +35,7 @@ Current phase: prototype hardening before production readiness.
 | MILESTONE-001 | Core WebGL showcase foundation | 100% | DONE | TASK-101–TASK-105 |
 | MILESTONE-002 | Runtime reliability and mobile quality | 40% | IN_PROGRESS | TASK-001, TASK-002, TASK-003, TASK-006, TASK-007 |
 | MILESTONE-003 | Premium camera motion and export | 100% | DONE | TASK-201, TASK-202 |
-| MILESTONE-004 | Resource lifecycle and accessibility hardening | 50% | IN_PROGRESS | TASK-203, TASK-204 |
+| MILESTONE-004 | Resource lifecycle and accessibility hardening | 100% | DONE | TASK-203, TASK-204 |
 | MILESTONE-005 | Release and documentation operations | 100% | DONE | TASK-004, TASK-205 |
 
 ## 5. Current Priorities
@@ -43,7 +43,7 @@ Current phase: prototype hardening before production readiness.
 1. **TASK-006** — capture a real low-tier mobile baseline; runtime device metrics are still `UNKNOWN`.
 2. **TASK-006** — complete browser/device performance measurements.
 
-Eligible now: `TASK-203` (resource disposal). `TASK-006` still needs real device hardware; `TASK-002` and `TASK-007` stay dependency-gated until its evidence exists.
+Eligible now: no implementation task. `TASK-006` still needs real device hardware; `TASK-002` and `TASK-007` stay dependency-gated until its evidence exists. Remaining work is CI, the browser/device matrix, and production-dependency migration (ADR-002).
 
 ## 6. Development Task Registry
 
@@ -227,15 +227,15 @@ Eligible now: `TASK-203` (resource disposal). `TASK-006` still needs real device
 
 - **Description:** Add cleanup for geometries, materials, textures, controls, event listeners, and animation resources when the scene lifecycle ends or is rebuilt.
 - **Priority:** High (P1).
-- **Status:** TODO.
+- **Status:** DONE.
 - **Dependencies:** TASK-101.
 - **Acceptance Criteria:**
   - Repeated scene lifecycle operations do not grow renderer resources indefinitely.
   - Replaced geometry/material resources are disposed correctly.
   - Animation and event listeners stop when cleanup runs.
-- **Progress:** 0%.
+- **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-004/TASK-203.md), [Technical Debt](../engineering/TECHNICAL_DEBT.md), [Web3D Audit](../audit/WEB3D_AUDIT.md).
-- **Notes:** Keep the current scene architecture unless a separate ADR authorizes restructuring.
+- **Notes:** Implemented on 2026-12-01. `disposeScene()` cancels the tracked animation frame, removes resize/controls listeners, disposes every geometry and unique material, disposes controls and renderer, forces context loss, and removes the canvas; it is idempotent, exposed as `window.__forma.dispose()`, and runs on real unload via `pagehide` (bfcache restores are skipped). Removed a redundant geometry replacement in `createWatch` that leaked. Rebuild/mount-again remains out of scope (no ADR). Automated test: `TASK-203: disposes scene resources and stops the render loop`; `npm test` → 11 passed, 0 failed.
 
 ### TASK-204 — Reduced-Motion 3D Behavior
 
@@ -309,7 +309,7 @@ No task is currently marked `BLOCKED`. `TASK-006` is the only task in TESTING an
 
 ### Recommended: TASK-006 — Measure Mobile Rendering Baseline
 
-TASK-201 and TASK-202 are complete, so MILESTONE-003 is done. TASK-203 (resource disposal) is the only remaining unblocked task. The critical path is still a real device measurement, which needs hardware:  `TASK-006` needs runtime FPS, frame time, draw calls, and renderer memory for at least one low-tier mobile profile plus a desktop comparison. The TASK-003 harness provides the browser-driving mechanism; the low-tier device profile still requires hardware that is not present in the development environment.
+MILESTONE-003 and MILESTONE-004 are now complete. No implementation task is unblocked: the critical path is a real device measurement, which needs hardware:  `TASK-006` needs runtime FPS, frame time, draw calls, and renderer memory for at least one low-tier mobile profile plus a desktop comparison. The TASK-003 harness provides the browser-driving mechanism; the low-tier device profile still requires hardware that is not present in the development environment.
 
 ## 9. Completed Tasks
 
@@ -320,6 +320,7 @@ TASK-201 and TASK-202 are complete, so MILESTONE-003 is done. TASK-203 (resource
 | TASK-204 | `index.html` render loop + `matchMedia` guard, `tests/smoke.test.js` reduced-motion test — `npm test` 8/8 pass on 2026-12-01 |
 | TASK-201 | `index.html` `tweenCameraTarget`/`updateCameraTween`, `tests/smoke.test.js` transition test — `npm test` 9/9 pass on 2026-12-01 |
 | TASK-202 | `index.html` export handler + `PNG` control, `tests/smoke.test.js` download test — `npm test` 10/10 pass on 2026-12-01 |
+| TASK-203 | `index.html` `disposeScene`, `tests/smoke.test.js` disposal test — `npm test` 11/11 pass on 2026-12-01 |
 | TASK-004 | `docs/architecture/adr/ADR-002-production-dependency-delivery.md` |
 | TASK-101 | `index.html:137-172`, `index.html:305-315` |
 | TASK-102 | `index.html:193-250` |

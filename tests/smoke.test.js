@@ -184,6 +184,41 @@ test("TASK-202: downloads a non-blank PNG of the active view", async () => {
   }
 });
 
+test("TASK-203: disposes scene resources and stops the render loop", async () => {
+  const { context, page } = await openApp();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error));
+  try {
+    await page.waitForSelector("#stage canvas");
+    await page.waitForTimeout(300);
+    const before = await page.evaluate(() => ({
+      geometries: window.__forma.renderer.info.memory.geometries,
+      textures: window.__forma.renderer.info.memory.textures,
+    }));
+    assert.ok(before.geometries > 0, "the scene should own geometry before disposal");
+    const after = await page.evaluate(() => {
+      window.__forma.dispose();
+      window.__forma.dispose(); // must be idempotent
+      document.querySelector('[data-product="watch"]').click(); // handlers must be inert
+      return {
+        geometries: window.__forma.renderer.info.memory.geometries,
+        textures: window.__forma.renderer.info.memory.textures,
+        canvas: document.querySelector("#stage canvas"),
+        frame: window.__forma.renderer.info.render.frame,
+      };
+    });
+    await page.waitForTimeout(300);
+    const laterFrame = await page.evaluate(() => window.__forma.renderer.info.render.frame);
+    assert.equal(after.geometries, 0, "all geometries must be released");
+    assert.ok(after.textures <= 1, `only the renderer internal shadow texture may remain, got ${after.textures}`);
+    assert.equal(after.canvas, null, "the canvas must be removed from the DOM");
+    assert.equal(laterFrame, after.frame, "the render loop must stop after disposal");
+    assert.deepEqual(errors, [], `no page errors expected, got ${errors.map(String)}`);
+  } finally {
+    await context.close();
+  }
+});
+
 test("TASK-204: honours prefers-reduced-motion for auto-rotation", async () => {
   const { context, page } = await openApp({ reducedMotion: "reduce" });
   try {

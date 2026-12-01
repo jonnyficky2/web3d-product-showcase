@@ -35,6 +35,7 @@ Run a local HTTP server, open the root page, and verify:
 6. CTA subject matches the active product.
 7. Camera target eases on product switch (~350 ms) instead of snapping.
 8. The PNG control downloads a non-blank image of the current product, colour and camera view.
+9. `window.__forma.dispose()` releases renderer resources and stops animation without throwing.
 
 Items 1, 2, 3, 5, and 6 are now also covered by the automated suite; orbit/zoom/pan limits remain manual.
 

@@ -19,6 +19,7 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - Cancellable 350 ms camera-target tween on product switch (TASK-201), with reduced-motion snap.
 - Mobile layout fixes: touch-specific control hint, a glass card behind the product copy for contrast, and an aspect-aware FOV that stops cropping products on narrow screens.
 - PNG snapshot export from the colour panel (TASK-202), resolution tied to `min(devicePixelRatio, 2)`.
+- Idempotent scene disposal (TASK-203): geometry/material disposal, controls and renderer teardown, animation cancel, listener removal, canvas removal; exposed as `window.__forma.dispose()` and triggered on real unload.
 - Responsive DOM overlay and mailto CTA.
 - WebGL and module-load fallback, verified in Google Chrome on 2026-11-16 (TASK-001).
 - Browser smoke test suite covering load, product switching, colour swatches, resize, CTA generation, reduced-motion, and both failure paths (TASK-003, TASK-204). Run with `npm test`.
@@ -35,7 +36,6 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 
 - CDN-only runtime dependency.
 - Continuous rendering with DPR up to 2 and 2048 shadow map.
-- No lifecycle disposal path.
 - The test suite drives the installed Google Chrome only; Firefox, Safari, and Edge remain unverified.
 - Legacy documentation claims were reconciled on 2026-11-09; browser verification landed on 2026-11-16 and is limited to Chrome.
 

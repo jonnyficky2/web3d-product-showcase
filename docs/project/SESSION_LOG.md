@@ -1,5 +1,15 @@
 # Session Log
 
+## 2026-12-01 — TASK-203 resource disposal lifecycle
+
+- Added `disposeScene()`: cancels the tracked animation frame, removes resize and OrbitControls listeners, disposes every geometry and each unique material, disposes controls and renderer, forces context loss, and removes the canvas. Idempotent; exposed as `window.__forma.dispose()`; `pagehide` triggers it on real unload but skips bfcache restores.
+- Product/colour/export handlers become inert through a `disposed` guard.
+- Removed a redundant `caseMesh.geometry` replacement in `createWatch` that leaked the original geometry (the task file had flagged it).
+- Added `TASK-203` test: geometries 10 → 0, canvas removed, render frame counter frozen, no page errors, double dispose safe.
+- `npm test` → 11 passed, 0 failed.
+- Closed TASK-203: board stats (DONE 13 / TODO 2 / TESTING 1), MILESTONE-004 at 100%; technical-debt entries TD-002/TD-004/TD-006 marked resolved; project state, QA report, test plan/cases, README synced.
+- No implementation task remains unblocked: next work is TASK-006 (needs real hardware), CI wiring, browser matrix, and the ADR-002 production dependency migration.
+
 ## 2026-12-01 — TASK-202 PNG export and narrow-screen framing
 
 - Added a `PNG` export control to the colour panel. It renders a fresh frame before calling `canvas.toBlob`, so the download is not blank despite `preserveDrawingBuffer: false`.

@@ -3,7 +3,8 @@
 - **Objective:** Dispose Three.js resources when scenes are rebuilt or removed.
 - **Background:** Current code has no cleanup path and replaces one geometry without disposing the original.
 - **Priority:** P1
-- **Status:** TODO
+- **Status:** DONE
+- **Completed:** 2026-12-01
 - **Milestone:** MILESTONE-004
 - **Task type:** Performance / Reliability
 - **Complexity:** M
@@ -18,4 +19,4 @@
 - **Acceptance criteria:** Repeated scene lifecycle does not grow renderer resources indefinitely.
 - **Testing requirements:** Repeated mount/unmount or rebuild with renderer memory observation.
 - **Definition of Done:** Cleanup path is exercised and documented.
-- **Execution notes:** Not started.
+- **Execution notes:** Implemented `disposeScene()` in `index.html`: cancels the tracked `requestAnimationFrame`, removes the resize and OrbitControls listeners, disposes every scene geometry and each unique material, disposes controls and the renderer, forces context loss, and removes the canvas. Product/colour/export handlers become inert through a `disposed` guard. The function is idempotent and exposed as `window.__forma.dispose()`; a `pagehide` listener (skipped for bfcache restores) triggers it when the page really unloads. Removed the redundant `caseMesh.geometry` replacement in `createWatch` that leaked the original geometry. Verified by `TASK-203: disposes scene resources and stops the render loop`: geometries drop 10 → 0, no page errors, canvas removed, render frame counter frozen, second dispose does not throw. Scene rebuilding stays out of scope (no ADR for restructuring); `npm test` → 11 passed, 0 failed.
