@@ -19,6 +19,7 @@ Failure simulation is deterministic rather than environmental:
 
 - **WebGL unavailable** — `HTMLCanvasElement.prototype.getContext` is stubbed for `webgl*` contexts before page scripts run.
 - **CDN/module failure** — requests matching `cdn.jsdelivr.net` are aborted.
+- **Reduced motion** — the browser context is created with `reducedMotion: "reduce"` and the canvas must render identical frames over time.
 
 Tooling decision: [ADR-003](../architecture/adr/ADR-003-dev-only-test-tooling.md).
 
@@ -39,4 +40,4 @@ Items 1, 2, 3, 5, and 6 are now also covered by the automated suite; orbit/zoom/
 
 Desktop Chrome/Firefox/Safari/Edge, iOS Safari, Android Chrome, reduced-motion enabled, WebGL disabled, offline/CDN blocked, and throttled low-end CPU/GPU.
 
-Currently unverified: Firefox, Safari, Edge, real iOS/Android devices, reduced-motion behaviour, and CPU/GPU throttling.
+Currently unverified: Firefox, Safari, Edge, real iOS/Android devices, a real OS-level reduced-motion toggle, and CPU/GPU throttling.

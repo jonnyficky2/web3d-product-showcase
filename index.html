@@ -262,6 +262,7 @@
       controls.minPolarAngle = 0.25; controls.maxPolarAngle = Math.PI * 0.49; controls.enablePan = true;
       let idle = true;
       let resumeRotationAt = 0;
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
       controls.addEventListener("start", () => { idle = false; });
       controls.addEventListener("end", () => { resumeRotationAt = performance.now() + 2400; });
 
@@ -309,7 +310,7 @@
         previousTime = time;
         controls.update();
         if (time >= resumeRotationAt) idle = true;
-        if (idle) stage.rotation.y += delta * 0.22;
+        if (idle && !reducedMotion.matches) stage.rotation.y += delta * 0.22;
         renderer.render(scene, camera);
       }
       requestAnimationFrame(animate);

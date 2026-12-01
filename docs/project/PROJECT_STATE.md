@@ -1,6 +1,6 @@
 # Project State
 
-**Last verified:** 2026-11-30
+**Last verified:** 2026-12-01
 
 ## Current status
 
@@ -18,7 +18,7 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - Auto-rotation cooldown after interaction.
 - Responsive DOM overlay and mailto CTA.
 - WebGL and module-load fallback, verified in Google Chrome on 2026-11-16 (TASK-001).
-- Browser smoke test suite covering load, product switching, colour swatches, resize, CTA generation, and both failure paths (TASK-003). Run with `npm test`.
+- Browser smoke test suite covering load, product switching, colour swatches, resize, CTA generation, reduced-motion, and both failure paths (TASK-003, TASK-204). Run with `npm test`.
 
 ## Incomplete or pending
 
@@ -34,7 +34,6 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 
 - CDN-only runtime dependency.
 - Continuous rendering with DPR up to 2 and 2048 shadow map.
-- Reduced-motion preference does not disable JavaScript auto-rotation.
 - No lifecycle disposal path.
 - The test suite drives the installed Google Chrome only; Firefox, Safari, and Edge remain unverified.
 - Legacy documentation claims were reconciled on 2026-11-09; browser verification landed on 2026-11-16 and is limited to Chrome.

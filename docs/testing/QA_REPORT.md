@@ -12,14 +12,15 @@ The application was served over HTTP from the repository root by `tests/server.j
 
 - Source structure: pass, single entry point identified.
 - Dependency manifest: pass — `package.json` exists and contains one dev dependency (`playwright-core`); the application runtime remains zero-build.
-- Automated tests: pass — 7 passed, 0 failed, exit code 0, ~4.4 s.
+- Automated tests: pass — 8 passed, 0 failed, exit code 0, ~7 s.
 - Local HTTP server: pass — the test server serves the app on `127.0.0.1`.
 - WebGL runtime: pass — WebGL2 context available, scene renders, `#stage canvas` present.
 - WebGL failure path: pass — fallback visible with `role="alert"`, message `3D preview is unavailable because WebGL could not be initialized. Enable hardware acceleration and reload the page.`, DOM product summary still readable.
 - CDN/module failure path: pass — fallback visible with `role="alert"`, message `The 3D preview could not load. Check your connection, enable WebGL, and reload the page.`
 - Product switching, colour swatches, resize, and CTA generation: pass.
 - CI execution: not applicable — no workflow is configured.
-- Firefox, Safari, Edge, real iOS/Android devices, reduced-motion, and CPU/GPU throttling: not executed in this environment.
+- Reduced motion: pass — verified in Chrome through Playwright emulation (`reducedMotion: "reduce"`); a real OS-level toggle remains unverified.
+- Firefox, Safari, Edge, real iOS/Android devices, and CPU/GPU throttling: not executed in this environment.
 
 ## Defect found and fixed during this run
 

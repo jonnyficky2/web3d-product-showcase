@@ -12,8 +12,8 @@ Current phase: prototype hardening before production readiness.
 
 | Status | Count |
 |---|---:|
-| DONE | 9 |
-| TODO | 6 |
+| DONE | 10 |
+| TODO | 5 |
 | IN_PROGRESS | 0 |
 | BLOCKED | 0 |
 | IN_REVIEW | 0 |
@@ -35,7 +35,7 @@ Current phase: prototype hardening before production readiness.
 | MILESTONE-001 | Core WebGL showcase foundation | 100% | DONE | TASK-101–TASK-105 |
 | MILESTONE-002 | Runtime reliability and mobile quality | 40% | IN_PROGRESS | TASK-001, TASK-002, TASK-003, TASK-006, TASK-007 |
 | MILESTONE-003 | Premium camera motion and export | 0% | TODO | TASK-201, TASK-202 |
-| MILESTONE-004 | Resource lifecycle and accessibility hardening | 0% | TODO | TASK-203, TASK-204 |
+| MILESTONE-004 | Resource lifecycle and accessibility hardening | 50% | IN_PROGRESS | TASK-203, TASK-204 |
 | MILESTONE-005 | Release and documentation operations | 100% | DONE | TASK-004, TASK-205 |
 
 ## 5. Current Priorities
@@ -241,15 +241,15 @@ Eligible now: `TASK-006`. `TASK-002` and `TASK-007` stay dependency-gated until 
 
 - **Description:** Respect `prefers-reduced-motion` for forced JavaScript auto-rotation while preserving user-controlled camera interaction.
 - **Priority:** High (P1).
-- **Status:** TODO.
+- **Status:** DONE.
 - **Dependencies:** TASK-105.
 - **Acceptance Criteria:**
   - Reduced-motion users do not receive continuous forced rotation.
   - Changing the OS/browser preference updates behavior without requiring reload where supported.
   - Manual orbit, zoom, and pan remain available.
-- **Progress:** 0%.
+- **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-004/TASK-204.md), [Accessibility Audit](../audit/ACCESSIBILITY_AUDIT.md), [UX Flows](../design/UX_FLOWS.md).
-- **Notes:** This task addresses JavaScript animation; CSS transition handling already exists.
+- **Notes:** Implemented on 2026-12-01. The render loop reads `matchMedia("(prefers-reduced-motion: reduce)")` live, so changing the preference takes effect without reload and manual orbit/zoom/pan stay available. Automated test: `TASK-204: honours prefers-reduced-motion for auto-rotation`; `npm test` → 8 passed, 0 failed.
 
 ### MILESTONE-005 — Release and Documentation Operations
 
@@ -315,8 +315,9 @@ TASK-001 and TASK-003 are now browser-verified. The remaining critical path is a
 
 | Task | Evidence |
 |---|---|
-| TASK-001 | `index.html:113-132` (fallback handlers), browser verification in `tests/smoke.test.js` — `npm test` 7/7 pass |
-| TASK-003 | `tests/smoke.test.js`, `tests/server.js`, `package.json` — `npm test` 7/7 pass on 2026-11-16 |
+| TASK-001 | `index.html:113-132` (fallback handlers), browser verification in `tests/smoke.test.js` — `npm test` 8/8 pass |
+| TASK-003 | `tests/smoke.test.js`, `tests/server.js`, `package.json` — 7/7 pass on 2026-11-16, 8/8 after TASK-204 |
+| TASK-204 | `index.html` render loop + `matchMedia` guard, `tests/smoke.test.js` reduced-motion test — `npm test` 8/8 pass on 2026-12-01 |
 | TASK-004 | `docs/architecture/adr/ADR-002-production-dependency-delivery.md` |
 | TASK-101 | `index.html:137-172`, `index.html:305-315` |
 | TASK-102 | `index.html:193-250` |

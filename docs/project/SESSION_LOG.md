@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-01 — TASK-204 reduced-motion 3D behavior
+
+- Implemented the JavaScript side of `prefers-reduced-motion`: the render loop reads a live `matchMedia("(prefers-reduced-motion: reduce)")` signal and skips the idle auto-rotation step, so preference changes apply without reload. Orbit, zoom, and pan remain fully available.
+- Added `tests/smoke.test.js` coverage (`TASK-204: honours prefers-reduced-motion for auto-rotation`) using Playwright's `reducedMotion` context option. Negative control run: frames differ under `no-preference`, identical under `reduce`.
+- `npm test` → 8 passed, 0 failed, ~7 s.
+- Closed TASK-204: board statistics (DONE 10 / TODO 5 / TESTING 1), MILESTONE-004 progress 50%, completed-task evidence, `PROJECT_STATE.md`, `ACCESSIBILITY_AUDIT.md`, `QA_REPORT.md`, `TEST_PLAN.md`, `TEST_CASES.md` (TC-007), `ROADMAP.md`, and README synced.
+- Remaining P1 unblocked work: TASK-201 (camera tween). TASK-006 still needs real device measurements; TASK-002 and TASK-007 stay dependency-gated.
+
 ## 2026-11-30 — Product direction clarity (fictional brand, real-form references)
 
 - Renamed the lineup to one brand voice: `Forma One` (360° speaker), `Forma Arc` (over-ear), `Forma Watch` (smartwatch). Replaces Sonic One / Studio Arc / Form Watch.

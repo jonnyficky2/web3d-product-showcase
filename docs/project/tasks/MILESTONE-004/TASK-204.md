@@ -3,7 +3,8 @@
 - **Objective:** Respect reduced-motion preference in forced 3D animation.
 - **Background:** CSS handles transitions, but JavaScript auto-rotation continues.
 - **Priority:** P1
-- **Status:** TODO
+- **Status:** DONE
+- **Completed:** 2026-12-01
 - **Milestone:** MILESTONE-004
 - **Task type:** Accessibility
 - **Complexity:** S
@@ -18,4 +19,4 @@
 - **Acceptance criteria:** Reduced-motion users do not receive forced continuous rotation.
 - **Testing requirements:** Toggle OS/browser preference and observe initial and changed states.
 - **Definition of Done:** Behavior and accessibility rationale documented.
-- **Execution notes:** Not started.
+- **Execution notes:** Implemented in `index.html`: a live `matchMedia("(prefers-reduced-motion: reduce)")` signal guards the idle auto-rotation step, so reduced-motion users get no forced rotation while orbit, zoom, and pan still work. Preference changes apply immediately because `.matches` is read every frame. Verified in Chrome via `tests/smoke.test.js` (`TASK-204: honours prefers-reduced-motion for auto-rotation`): frames stay byte-identical under `reduce` and differ under `no-preference`. `npm test` → 8 passed, 0 failed.

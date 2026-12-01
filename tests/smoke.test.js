@@ -24,8 +24,8 @@ after(async () => {
   server?.close();
 });
 
-async function openApp({ blockCDN = false, disableWebGL = false } = {}) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+async function openApp({ blockCDN = false, disableWebGL = false, reducedMotion = "no-preference" } = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion });
   const page = await context.newPage();
   if (blockCDN) await page.route(/cdn\.jsdelivr\.net/, (route) => route.abort());
   if (disableWebGL) {
@@ -118,6 +118,21 @@ test("resizes the canvas with the viewport", async () => {
     const after = await page.locator("#stage canvas").evaluate((canvas) => ({ w: canvas.width, h: canvas.height }));
     assert.ok(after.w < before.w, `width should shrink, got ${after.w} from ${before.w}`);
     assert.ok(after.h > before.h, `height should grow, got ${after.h} from ${before.h}`);
+  } finally {
+    await context.close();
+  }
+});
+
+test("TASK-204: honours prefers-reduced-motion for auto-rotation", async () => {
+  const { context, page } = await openApp({ reducedMotion: "reduce" });
+  try {
+    await page.waitForSelector("#stage canvas");
+    const shot = () => page.locator("#stage canvas").screenshot();
+    await page.waitForTimeout(300);
+    const first = await shot();
+    await page.waitForTimeout(500);
+    const second = await shot();
+    assert.ok(first.equals(second), "stage must not auto-rotate when reduced motion is requested");
   } finally {
     await context.close();
   }

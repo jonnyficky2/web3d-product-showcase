@@ -6,7 +6,7 @@ Status: implemented. Covers procedural scene, controls, products, materials, and
 
 ## Phase 2 — Reliability and mobile quality
 
-Status: in progress. Runtime fallback is implemented; loading state, adaptive DPR, profiling, reduced motion, and browser smoke tests remain pending.
+Status: in progress. Runtime fallback is implemented; loading state, adaptive DPR, and profiling remain pending.
 
 ## Phase 3 — Premium interaction
 

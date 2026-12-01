@@ -19,7 +19,7 @@
   - **03. Forma Watch:** Smartwatch dengan layar OLED always-on, tahan air 50 m, dan baterai 18 jam. Acuan bentuk: Apple Watch.
 - **🎨 Real-Time Material & Color Customizer:** Pergantian varian warna fisik (*Sand*, *Slate*, dan *Rose*) secara instan pada material PBR (*Physically Based Rendering*) dengan pantulan *clearcoat* dinamis.
 - **💡 Studio Lighting & Soft Shadows:** Konfigurasi pencahayaan studio dengan key, rim, fill, dan ambient light serta bayangan lembut (*PCFSoftShadowMap* 2048x2048).
-- **⏱️ Intelligent Idle Auto-Rotate:** Produk berputar secara otomatis dan halus saat dalam kondisi diam, berhenti seketika saat disentuh, dan berlanjut kembali setelah jeda *cooldown*.
+- **⏱️ Intelligent Idle Auto-Rotate:** Produk berputar secara otomatis dan halus saat dalam kondisi diam, berhenti seketika saat disentuh, dan berlanjut kembali setelah jeda *cooldown*. Rotasi otomatis dimatikan bila sistem meminta `prefers-reduced-motion`, sementara orbit manual tetap aktif.
 - **📱 Fully Responsive Glassmorphic UI:** Antarmuka modern dengan efek *frosted glass* (`backdrop-filter`) yang menyesuaikan tata letak secara dinamis dari layar smartphone hingga monitor desktop layar lebar.
 - **⚡ Zero-Build Architecture:** Berjalan langsung di peramban tanpa memerlukan kompilasi (*no Webpack, Vite, or npm install required*).
 
@@ -70,7 +70,7 @@ npm install   # sekali — hanya mengunduh playwright-core, tanpa browser
 npm test
 ```
 
-Hasil terverifikasi (2026-11-16): **7 passed, 0 failed**. Detail skenario ada di [`docs/testing/TEST_PLAN.md`](docs/testing/TEST_PLAN.md).
+Hasil terverifikasi (2026-12-01): **8 passed, 0 failed**. Detail skenario ada di [`docs/testing/TEST_PLAN.md`](docs/testing/TEST_PLAN.md).
 
 > Catatan: `npm install` hanya dibutuhkan untuk tooling test. Aplikasi tetap berjalan zero-build lewat `python3 -m http.server 8000`.
 
