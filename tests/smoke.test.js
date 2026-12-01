@@ -123,6 +123,41 @@ test("resizes the canvas with the viewport", async () => {
   }
 });
 
+test("TASK-201: eases the camera target over ~350ms and stays responsive", async () => {
+  const { context, page } = await openApp();
+  try {
+    await page.waitForSelector("#stage canvas");
+    await page.waitForTimeout(400);
+    const samples = await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          document.querySelector('[data-product="headphones"]').click();
+          const t0 = performance.now();
+          const out = [];
+          const tick = () => {
+            out.push([performance.now() - t0, window.__forma.controls.target.y]);
+            if (performance.now() - t0 < 700) requestAnimationFrame(tick);
+            else resolve(out);
+          };
+          requestAnimationFrame(tick);
+        })
+    );
+    const ys = samples.map(([, y]) => y);
+    assert.ok(
+      ys.some((y) => y > 1.155 && y < 1.445),
+      `expected intermediate frames, got ${ys.slice(0, 4).map((y) => y.toFixed(3))}`
+    );
+    ys.forEach((y, i) => {
+      if (i > 0) assert.ok(y >= ys[i - 1] - 1e-6, "target must move monotonically toward the product");
+    });
+    assert.ok(Math.abs(ys.at(-1) - 1.45) < 0.01, `final target should be 1.45, got ${ys.at(-1)}`);
+    const settle = samples.find(([, y]) => Math.abs(y - 1.45) < 0.01)[0];
+    assert.ok(settle > 150 && settle < 900, `tween should settle near 350ms, took ${settle.toFixed(0)}ms`);
+  } finally {
+    await context.close();
+  }
+});
+
 test("TASK-204: honours prefers-reduced-motion for auto-rotation", async () => {
   const { context, page } = await openApp({ reducedMotion: "reduce" });
   try {

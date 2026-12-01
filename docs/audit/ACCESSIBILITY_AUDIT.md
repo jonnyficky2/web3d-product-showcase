@@ -6,6 +6,8 @@
 - Product tabs and color controls expose `aria-label` and `aria-pressed`.
 - Reduced-motion CSS exists for UI transitions.
 - JavaScript auto-rotation honours `prefers-reduced-motion` and stops forced rotation (TASK-204, verified in `tests/smoke.test.js`).
+- Camera transitions snap instead of animating under `prefers-reduced-motion` (TASK-201).
+- Mobile product copy sits on an opaque glass card, raising body-text contrast above the 3D scene.
 
 ## Findings
 

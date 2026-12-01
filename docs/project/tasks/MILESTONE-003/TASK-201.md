@@ -3,7 +3,8 @@
 - **Objective:** Tween camera target/product transition without snapping.
 - **Background:** Current `controls.target.set` changes target immediately.
 - **Priority:** P1
-- **Status:** TODO
+- **Status:** DONE
+- **Completed:** 2026-12-01
 - **Milestone:** MILESTONE-003
 - **Task type:** UX
 - **Complexity:** M
@@ -18,4 +19,4 @@
 - **Acceptance criteria:** Transition completes within approximately 350ms, remains responsive, and does not jitter on resize.
 - **Testing requirements:** Switch products repeatedly during and after interaction.
 - **Definition of Done:** Acceptance criteria manually verified and documented.
-- **Execution notes:** Not started.
+- **Execution notes:** Implemented in `index.html`: `tweenCameraTarget(y)` records the current `controls.target` as the start and eases to the new target over 350 ms with ease-out cubic; `updateCameraTween(time)` runs before `controls.update()` each frame. A new product switch restarts from the current value (no jump), `controls` "start" cancels the tween, and `prefers-reduced-motion` snaps immediately. Verified by the `TASK-201` browser test (intermediate frames observed, monotonic target, settles ~350 ms); `npm test` → 9 passed, 0 failed. Mobile UI was also fixed in this change: the touch hint is no longer clipped by the CTA and the product copy sits on a readable glass card.

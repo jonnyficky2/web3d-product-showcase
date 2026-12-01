@@ -68,7 +68,7 @@ Tujuan utama alur ini adalah memberikan pengalaman eksplorasi produk yang imersi
      - `03` $\rightarrow$ Forma Watch (Smartwatch)
 2. **Respon Sistem:**
    - **Visibilitas 3D:** Model 3D sebelumnya disembunyikan, dan model produk yang baru langsung ditampilkan.
-   - **Penyesuaian Kamera Spasial:** Ketinggian titik fokus kamera (`controls.target`) disesuaikan secara otomatis (misal: naik ke $Y = 1.45$ saat beralih ke headphone agar headband dan earcup berada tepat di tengah pandangan).
+   - **Penyesuaian Kamera Spasial:** Ketinggian titik fokus kamera (`controls.target`) bergerak halus selama ~350 ms ke nilai produk baru (misal: naik ke $Y = 1.45$ saat beralih ke headphone agar headband dan earcup berada tepat di tengah pandangan). Pergantian produk di tengah transisi memulai ulang dari posisi saat itu, interaksi pengguna membatalkan transisi, dan `prefers-reduced-motion` membuat kamera langsung berpindah.
    - **Sinkronisasi Teks & Tipografi:**
      - Kategori seri diperbarui (contoh: `"Series 02 · Audio"`).
      - Judul produk diperbarui secara instan dengan efek tipografi responsif.

@@ -16,6 +16,8 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - PBR-style materials and three color swatches.
 - OrbitControls with damping, zoom limits, pan, and polar limits.
 - Auto-rotation cooldown after interaction.
+- Cancellable 350 ms camera-target tween on product switch (TASK-201), with reduced-motion snap.
+- Mobile layout fixes: touch-specific control hint and a glass card behind the product copy for contrast.
 - Responsive DOM overlay and mailto CTA.
 - WebGL and module-load fallback, verified in Google Chrome on 2026-11-16 (TASK-001).
 - Browser smoke test suite covering load, product switching, colour swatches, resize, CTA generation, reduced-motion, and both failure paths (TASK-003, TASK-204). Run with `npm test`.
@@ -27,7 +29,6 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - Snapshot export.
 - CI workflow for the test suite.
 - Production dependency migration, deployment configuration, and security headers. ADR-002 now defines the strategy; implementation remains pending.
-- Smooth camera tween between products.
 - Runtime performance measurements on real low-tier mobile hardware (TASK-006).
 
 ## Known risks

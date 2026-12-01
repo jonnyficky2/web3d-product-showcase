@@ -12,8 +12,8 @@ Current phase: prototype hardening before production readiness.
 
 | Status | Count |
 |---|---:|
-| DONE | 10 |
-| TODO | 5 |
+| DONE | 11 |
+| TODO | 4 |
 | IN_PROGRESS | 0 |
 | BLOCKED | 0 |
 | IN_REVIEW | 0 |
@@ -34,7 +34,7 @@ Current phase: prototype hardening before production readiness.
 |---|---|---:|---|---|
 | MILESTONE-001 | Core WebGL showcase foundation | 100% | DONE | TASK-101–TASK-105 |
 | MILESTONE-002 | Runtime reliability and mobile quality | 40% | IN_PROGRESS | TASK-001, TASK-002, TASK-003, TASK-006, TASK-007 |
-| MILESTONE-003 | Premium camera motion and export | 0% | TODO | TASK-201, TASK-202 |
+| MILESTONE-003 | Premium camera motion and export | 50% | IN_PROGRESS | TASK-201, TASK-202 |
 | MILESTONE-004 | Resource lifecycle and accessibility hardening | 50% | IN_PROGRESS | TASK-203, TASK-204 |
 | MILESTONE-005 | Release and documentation operations | 100% | DONE | TASK-004, TASK-205 |
 
@@ -43,7 +43,7 @@ Current phase: prototype hardening before production readiness.
 1. **TASK-006** — capture a real low-tier mobile baseline; runtime device metrics are still `UNKNOWN`.
 2. **TASK-006** — complete browser/device performance measurements.
 
-Eligible now: `TASK-006`. `TASK-002` and `TASK-007` stay dependency-gated until its evidence exists. `TASK-001` and `TASK-003` are verified in a browser and are done.
+Eligible now: `TASK-202` (now unblocked by TASK-201) and `TASK-203`. `TASK-006` still needs real device hardware; `TASK-002` and `TASK-007` stay dependency-gated until its evidence exists.
 
 ## 6. Development Task Registry
 
@@ -197,15 +197,15 @@ Eligible now: `TASK-006`. `TASK-002` and `TASK-007` stay dependency-gated until 
 
 - **Description:** Replace immediate camera-target changes with cancellable, responsive product transition motion.
 - **Priority:** High (P1).
-- **Status:** TODO.
+- **Status:** DONE.
 - **Dependencies:** TASK-103.
 - **Acceptance Criteria:**
   - Product switching transitions complete in approximately 350ms.
   - User input remains responsive during and after transitions.
   - Resize and repeated switching do not produce jitter or corrupt auto-rotation state.
-- **Progress:** 0%.
+- **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-003/TASK-201.md), [UX Flows](../design/UX_FLOWS.md), [Acceptance Criteria](../product/ACCEPTANCE_CRITERIA.md).
-- **Notes:** Snapshot export depends on this task.
+- **Notes:** Implemented on 2026-12-01. `controls.target` eases over 350 ms (ease-out cubic) from the current target; a new switch restarts from the current value, user interaction cancels the tween, and `prefers-reduced-motion` snaps instead. Automated test: `TASK-201: eases the camera target over ~350ms and stays responsive`; `npm test` → 9 passed, 0 failed. TASK-202 is now unblocked.
 
 ### TASK-202 — Snapshot PNG Export
 
@@ -309,7 +309,7 @@ No task is currently marked `BLOCKED`. `TASK-006` is the only task in TESTING an
 
 ### Recommended: TASK-006 — Measure Mobile Rendering Baseline
 
-TASK-001 and TASK-003 are now browser-verified. The remaining critical path is a real device measurement: `TASK-006` needs runtime FPS, frame time, draw calls, and renderer memory for at least one low-tier mobile profile plus a desktop comparison. The TASK-003 harness provides the browser-driving mechanism; the low-tier device profile still requires hardware that is not present in the development environment.
+TASK-201 is complete, so TASK-202 (snapshot export) is now eligible. The critical path is still a real device measurement, which needs hardware:  `TASK-006` needs runtime FPS, frame time, draw calls, and renderer memory for at least one low-tier mobile profile plus a desktop comparison. The TASK-003 harness provides the browser-driving mechanism; the low-tier device profile still requires hardware that is not present in the development environment.
 
 ## 9. Completed Tasks
 
@@ -318,6 +318,7 @@ TASK-001 and TASK-003 are now browser-verified. The remaining critical path is a
 | TASK-001 | `index.html:113-132` (fallback handlers), browser verification in `tests/smoke.test.js` — `npm test` 8/8 pass |
 | TASK-003 | `tests/smoke.test.js`, `tests/server.js`, `package.json` — 7/7 pass on 2026-11-16, 8/8 after TASK-204 |
 | TASK-204 | `index.html` render loop + `matchMedia` guard, `tests/smoke.test.js` reduced-motion test — `npm test` 8/8 pass on 2026-12-01 |
+| TASK-201 | `index.html` `tweenCameraTarget`/`updateCameraTween`, `tests/smoke.test.js` transition test — `npm test` 9/9 pass on 2026-12-01 |
 | TASK-004 | `docs/architecture/adr/ADR-002-production-dependency-delivery.md` |
 | TASK-101 | `index.html:137-172`, `index.html:305-315` |
 | TASK-102 | `index.html:193-250` |

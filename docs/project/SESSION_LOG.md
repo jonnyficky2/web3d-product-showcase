@@ -1,5 +1,15 @@
 # Session Log
 
+## 2026-12-01 — TASK-201 camera transition and mobile layout fixes
+
+- Implemented a cancellable 350 ms ease-out camera-target tween (`tweenCameraTarget` / `updateCameraTween` in `index.html`). Switching again re-bases from the current target, `controls` "start" cancels it, user input keeps priority, and `prefers-reduced-motion` snaps instantly.
+- Added `window.__forma` (camera/controls/renderer) as a read-only debug hook for tests and future TASK-006 measurements.
+- Added `TASK-201` browser test: intermediate frames exist, target moves monotonically, settles near 350 ms.
+- Fixed two mobile defects: the control hint was clipped behind the CTA (now a touch-specific hint with reserved width) and the product copy had poor contrast over the tan speaker (now a glass card matching the controls panel).
+- `npm test` → 9 passed, 0 failed, ~10 s.
+- Closed TASK-201: board stats (DONE 11 / TODO 4 / TESTING 1), MILESTONE-003 at 50%, TASK-202 now eligible; synced `PROJECT_STATE.md`, accessibility audit, QA report, test plan/cases, user flow, README.
+- Next eligible: TASK-202 (snapshot export) or TASK-203 (resource disposal). TASK-006 still needs real device hardware.
+
 ## 2026-12-01 — TASK-204 reduced-motion 3D behavior
 
 - Implemented the JavaScript side of `prefers-reduced-motion`: the render loop reads a live `matchMedia("(prefers-reduced-motion: reduce)")` signal and skips the idle auto-rotation step, so preference changes apply without reload. Orbit, zoom, and pan remain fully available.

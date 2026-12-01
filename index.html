@@ -43,6 +43,7 @@
       .buy-button { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 18px; padding: 13px 14px; border: 0; border-radius: 10px; background: #e2e8ee; color: #111820; text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .06em; cursor: pointer; transition: background .2s, transform .2s; }
       .buy-button:hover { background: #fff; transform: translateY(-1px); }
       .hint { margin: 13px 0 0; color: #728094; font-size: 9px; letter-spacing: .04em; }
+      .hint-touch { display: none; }
       .runtime-fallback { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 24px; background: #090d14; color: #f5f7fb; text-align: center; }
       .runtime-fallback[hidden] { display: none; }
       .runtime-fallback-card { max-width: 460px; padding: 28px; border: 1px solid #ffffff20; border-radius: 16px; background: #101722; box-shadow: 0 18px 60px #0008; }
@@ -55,14 +56,16 @@
         .status { left: 20px; top: 72px; }
         .product-switcher { left: 18px; top: 32%; gap: 7px; }
         .product-tab { width: 35px; height: 35px; border-radius: 10px; }
-        .product-copy { left: 68px; bottom: 235px; max-width: min(270px, calc(100vw - 88px)); }
+        .product-copy { left: 68px; bottom: 235px; max-width: min(270px, calc(100vw - 88px)); padding: 14px 16px; border: 1px solid #ffffff14; border-radius: 16px; background: #0b1119c9; backdrop-filter: blur(10px); box-shadow: 0 18px 60px #0005; }
         h1 { font-size: 42px; }
         .description { font-size: 12px; }
         .specs { gap: 15px; margin-top: 13px; }
         .controls-panel { left: 18px; right: 18px; bottom: 16px; width: auto; padding: 13px 15px; }
         .panel-title { margin-bottom: 9px; }
         .buy-button { position: absolute; right: 14px; bottom: 14px; width: 142px; margin: 0; padding: 12px; }
-        .hint { margin-top: 10px; }
+        .hint { margin-top: 10px; max-width: calc(100% - 150px); }
+        .hint-desktop { display: none; }
+        .hint-touch { display: inline; }
       }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
     </style>
@@ -98,7 +101,7 @@
         <button class="swatch" type="button" style="--swatch:#a56768" data-color="#a56768" aria-label="Warna rose" aria-pressed="false"></button>
       </div>
       <a class="buy-button" id="buy-button" href="mailto:hello@forma.example?subject=Order%20Forma%20One"><span>Pre-order</span><span aria-hidden="true">↗</span></a>
-      <p class="hint">Drag untuk memutar · Scroll untuk zoom · Right-drag untuk pan</p>
+      <p class="hint"><span class="hint-desktop">Drag untuk memutar · Scroll untuk zoom · Right-drag untuk pan</span><span class="hint-touch">Geser untuk memutar · Cubit untuk zoom</span></p>
     </aside>
     <section class="runtime-fallback" id="runtime-fallback" role="alert" aria-live="assertive" hidden>
       <div class="runtime-fallback-card">
@@ -263,7 +266,23 @@
       let idle = true;
       let resumeRotationAt = 0;
       const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-      controls.addEventListener("start", () => { idle = false; });
+      const cameraTween = { active: false, start: 0, from: new THREE.Vector3(), to: new THREE.Vector3() };
+      function tweenCameraTarget(y) {
+        if (reducedMotion.matches) { cameraTween.active = false; controls.target.set(0, y, 0); return; }
+        cameraTween.from.copy(controls.target);
+        cameraTween.to.set(0, y, 0);
+        cameraTween.start = performance.now();
+        cameraTween.active = true;
+      }
+      function updateCameraTween(now) {
+        if (!cameraTween.active) return;
+        const t = Math.min((now - cameraTween.start) / 350, 1);
+        controls.target.lerpVectors(cameraTween.from, cameraTween.to, 1 - Math.pow(1 - t, 3));
+        if (t === 1) cameraTween.active = false;
+      }
+      // debug hook: lets tests read camera state and measure renderer stats
+      window.__forma = { camera, controls, renderer };
+      controls.addEventListener("start", () => { idle = false; cameraTween.active = false; });
       controls.addEventListener("end", () => { resumeRotationAt = performance.now() + 2400; });
 
       const tabs = [...document.querySelectorAll(".product-tab")];
@@ -286,7 +305,7 @@
         tabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab.dataset.product === key)));
         activeColor = 0;
         applyColor(0);
-        controls.target.set(0, key === "headphones" ? 1.45 : 1.15, 0);
+        tweenCameraTarget(key === "headphones" ? 1.45 : 1.15);
         resumeRotationAt = performance.now() + 1200;
       }
       function applyColor(index) {
@@ -308,6 +327,7 @@
         requestAnimationFrame(animate);
         const delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
         previousTime = time;
+        updateCameraTween(time);
         controls.update();
         if (time >= resumeRotationAt) idle = true;
         if (idle && !reducedMotion.matches) stage.rotation.y += delta * 0.22;
