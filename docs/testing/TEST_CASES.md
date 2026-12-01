@@ -11,3 +11,4 @@
 | TC-007 | Enable reduced motion | Forced rotation is reduced/disabled | Automated in `tests/smoke.test.js` (TASK-204) |
 | TC-008 | Click CTA after product switch | Mailto subject matches product | Manual pending |
 | TC-009 | Switch product and watch camera | Target eases over ~350 ms without snapping | Automated in `tests/smoke.test.js` (TASK-201) |
+| TC-010 | Click PNG after picking product and colour | Downloaded PNG is non-blank and matches the view | Automated in `tests/smoke.test.js` (TASK-202) |

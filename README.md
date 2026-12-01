@@ -12,6 +12,7 @@
 
 ## 🌟 Fitur Utama (Key Features)
 
+- **🖼️ Snapshot PNG Export:** Tombol `PNG` di panel warna mengunduh tampilan aktif (produk, warna, dan sudut kamera) dengan resolusi mengikuti `min(devicePixelRatio, 2)`, tanpa upload ke server.
 - **🎬 Smooth Product Transitions:** Pergantian produk menggeser fokus kamera dalam ~350 ms dengan *easing* halus, dapat diinterupsi kapan saja, dan langsung *snap* bila pengguna meminta `prefers-reduced-motion`.
 - **🕹️ 360° Smooth Orbit Controls:** Navigasi kamera spasial dengan inersia (*damping*), pembatas jarak (*clamped zoom*), dan batas sudut elevasi agar kamera tidak menembus lantai panggung.
 - **📦 Multi-Product Switcher:** Eksplorasi 3 lini produk perangkat keras premium secara instan:
@@ -71,7 +72,7 @@ npm install   # sekali — hanya mengunduh playwright-core, tanpa browser
 npm test
 ```
 
-Hasil terverifikasi (2026-12-01): **9 passed, 0 failed**. Detail skenario ada di [`docs/testing/TEST_PLAN.md`](docs/testing/TEST_PLAN.md).
+Hasil terverifikasi (2026-12-01): **10 passed, 0 failed**. Detail skenario ada di [`docs/testing/TEST_PLAN.md`](docs/testing/TEST_PLAN.md).
 
 > Catatan: `npm install` hanya dibutuhkan untuk tooling test. Aplikasi tetap berjalan zero-build lewat `python3 -m http.server 8000`.
 

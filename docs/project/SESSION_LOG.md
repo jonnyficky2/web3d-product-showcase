@@ -1,5 +1,15 @@
 # Session Log
 
+## 2026-12-01 — TASK-202 PNG export and narrow-screen framing
+
+- Added a `PNG` export control to the colour panel. It renders a fresh frame before calling `canvas.toBlob`, so the download is not blank despite `preserveDrawingBuffer: false`.
+- Output filename is `forma-<product>-<colour>.png`; resolution equals the canvas backing store (`size × min(devicePixelRatio, 2)`). Rapid clicks are guarded by an `exporting` flag and a disabled button; failures surface in a `role="status"` live region.
+- Fixed narrow-screen framing: the camera keeps a 34° vertical FOV on wide viewports and widens up to 62° below 1:1, holding horizontal framing constant. Products are no longer cropped on mobile or in exports.
+- Added the `TASK-202` browser test (filename, non-blank size, PNG dimensions) and extended the resize test to assert the wider FOV.
+- `npm test` → 10 passed, 0 failed.
+- Closed TASK-202: board stats (DONE 12 / TODO 3 / TESTING 1), MILESTONE-003 at 100%, synced feature specs, project state, QA report, test plan/cases, README.
+- Remaining: TASK-203 (disposal) is the only unblocked task; TASK-006 still needs real device hardware.
+
 ## 2026-12-01 — TASK-201 camera transition and mobile layout fixes
 
 - Implemented a cancellable 350 ms ease-out camera-target tween (`tweenCameraTarget` / `updateCameraTween` in `index.html`). Switching again re-bases from the current target, `controls` "start" cancels it, user input keeps priority, and `prefers-reduced-motion` snaps instantly.

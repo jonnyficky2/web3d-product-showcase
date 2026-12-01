@@ -12,6 +12,14 @@ OrbitControls uses damping factor `0.06`, minimum distance `4.2`, maximum distan
 
 The palette is Sand `#c5a982`, Slate `#647f9e`, and Rose `#a56768`. Only the active product's `colorMaterials` array is updated.
 
+## Snapshot export
+
+A `PNG` button in the colour panel renders a fresh frame and downloads the canvas backing store as `forma-<product>-<colour>.png`. Resolution is the canvas size times `min(devicePixelRatio, 2)`. One export runs at a time; an unsupported `toBlob` reports through a polite live region instead of saving an empty file.
+
+## Responsive framing
+
+Above a 1:1 aspect ratio the camera keeps a 34° vertical FOV. Below it the FOV widens up to 62° to hold the horizontal framing constant, so narrow screens do not crop the product.
+
 ## CTA
 
 The current CTA opens `mailto:hello@forma.example` with a product-name subject. Variant inclusion is planned.

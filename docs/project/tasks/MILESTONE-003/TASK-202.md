@@ -3,7 +3,8 @@
 - **Objective:** Export the current canvas as a PNG.
 - **Background:** Snapshot export is a planned product capability.
 - **Priority:** P2
-- **Status:** TODO
+- **Status:** DONE
+- **Completed:** 2026-12-01
 - **Milestone:** MILESTONE-003
 - **Task type:** Feature
 - **Complexity:** M
@@ -18,4 +19,4 @@
 - **Acceptance criteria:** Downloaded PNG is non-blank and matches the active view.
 - **Testing requirements:** Test desktop/mobile DPR and rapid clicks.
 - **Definition of Done:** Export and failure behavior verified.
-- **Execution notes:** Not started.
+- **Execution notes:** Implemented in `index.html`: a `PNG` button in the colour panel renders a fresh frame with `renderer.render(scene, camera)` and immediately reads `canvas.toBlob("image/png")`, so the capture is not blank despite `preserveDrawingBuffer: false`. Output resolution equals the canvas backing store (`size × min(devicePixelRatio, 2)`, i.e. the renderer DPR policy; no separate performance budget is approved yet). Filename pattern `forma-<product>-<colour>.png`. Rapid clicks are guarded by an `exporting` flag and a disabled button; a failed or unsupported `toBlob` shows a `role="status"` message instead of downloading nothing. Verified in Chrome by the TASK-202 test (filename, non-blank size, PNG dimensions match the canvas) and by inspecting an exported mobile PNG. Also fixed in this change: narrow viewports keep the horizontal FOV constant, so products are no longer cropped on mobile or in exports.

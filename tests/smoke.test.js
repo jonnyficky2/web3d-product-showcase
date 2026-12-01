@@ -1,6 +1,7 @@
 // TASK-003 browser smoke tests. Runs against the real application over HTTP in installed Google Chrome.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { startServer } from "./server.js";
@@ -116,6 +117,8 @@ test("resizes the canvas with the viewport", async () => {
       [before.w, before.h]
     );
     const after = await page.locator("#stage canvas").evaluate((canvas) => ({ w: canvas.width, h: canvas.height }));
+    const fov = await page.locator("#stage canvas").evaluate(() => window.__forma.camera.fov);
+    assert.ok(fov > 34, `narrow viewports must widen the FOV to keep the product in frame, got ${fov}`);
     assert.ok(after.w < before.w, `width should shrink, got ${after.w} from ${before.w}`);
     assert.ok(after.h > before.h, `height should grow, got ${after.h} from ${before.h}`);
   } finally {
@@ -153,6 +156,29 @@ test("TASK-201: eases the camera target over ~350ms and stays responsive", async
     assert.ok(Math.abs(ys.at(-1) - 1.45) < 0.01, `final target should be 1.45, got ${ys.at(-1)}`);
     const settle = samples.find(([, y]) => Math.abs(y - 1.45) < 0.01)[0];
     assert.ok(settle > 150 && settle < 900, `tween should settle near 350ms, took ${settle.toFixed(0)}ms`);
+  } finally {
+    await context.close();
+  }
+});
+
+test("TASK-202: downloads a non-blank PNG of the active view", async () => {
+  const { context, page } = await openApp();
+  try {
+    await page.waitForSelector("#stage canvas");
+    await page.locator(".product-tab").nth(1).click();
+    await page.locator(".swatch").nth(1).click();
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#export-button").click(),
+    ]);
+    assert.equal(download.suggestedFilename(), "forma-headphones-slate.png");
+    const bytes = await readFile(await download.path());
+    assert.ok(bytes.length > 5000, `PNG looks blank, only ${bytes.length} bytes`);
+    const canvas = await page
+      .locator("#stage canvas")
+      .evaluate((el) => ({ w: el.width, h: el.height }));
+    assert.equal(bytes.readUInt32BE(16), canvas.w, "PNG width must follow the renderer resolution");
+    assert.equal(bytes.readUInt32BE(20), canvas.h, "PNG height must follow the renderer resolution");
   } finally {
     await context.close();
   }

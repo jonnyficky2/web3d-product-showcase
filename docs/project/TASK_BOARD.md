@@ -12,8 +12,8 @@ Current phase: prototype hardening before production readiness.
 
 | Status | Count |
 |---|---:|
-| DONE | 11 |
-| TODO | 4 |
+| DONE | 12 |
+| TODO | 3 |
 | IN_PROGRESS | 0 |
 | BLOCKED | 0 |
 | IN_REVIEW | 0 |
@@ -34,7 +34,7 @@ Current phase: prototype hardening before production readiness.
 |---|---|---:|---|---|
 | MILESTONE-001 | Core WebGL showcase foundation | 100% | DONE | TASK-101–TASK-105 |
 | MILESTONE-002 | Runtime reliability and mobile quality | 40% | IN_PROGRESS | TASK-001, TASK-002, TASK-003, TASK-006, TASK-007 |
-| MILESTONE-003 | Premium camera motion and export | 50% | IN_PROGRESS | TASK-201, TASK-202 |
+| MILESTONE-003 | Premium camera motion and export | 100% | DONE | TASK-201, TASK-202 |
 | MILESTONE-004 | Resource lifecycle and accessibility hardening | 50% | IN_PROGRESS | TASK-203, TASK-204 |
 | MILESTONE-005 | Release and documentation operations | 100% | DONE | TASK-004, TASK-205 |
 
@@ -43,7 +43,7 @@ Current phase: prototype hardening before production readiness.
 1. **TASK-006** — capture a real low-tier mobile baseline; runtime device metrics are still `UNKNOWN`.
 2. **TASK-006** — complete browser/device performance measurements.
 
-Eligible now: `TASK-202` (now unblocked by TASK-201) and `TASK-203`. `TASK-006` still needs real device hardware; `TASK-002` and `TASK-007` stay dependency-gated until its evidence exists.
+Eligible now: `TASK-203` (resource disposal). `TASK-006` still needs real device hardware; `TASK-002` and `TASK-007` stay dependency-gated until its evidence exists.
 
 ## 6. Development Task Registry
 
@@ -211,15 +211,15 @@ Eligible now: `TASK-202` (now unblocked by TASK-201) and `TASK-203`. `TASK-006` 
 
 - **Description:** Add a user-facing control that downloads a non-blank PNG of the current rendered product view.
 - **Priority:** Medium (P2).
-- **Status:** TODO.
+- **Status:** DONE.
 - **Dependencies:** TASK-201.
 - **Acceptance Criteria:**
   - Downloaded PNG matches the active product, color, and camera view.
   - Output resolution follows the approved DPR policy.
   - Rapid clicks, blank frames, and unsupported export conditions have clear handling.
-- **Progress:** 0%.
+- **Progress:** 100%.
 - **Related Docs:** [Task detail](tasks/MILESTONE-003/TASK-202.md), [Feature Specifications](../product/FEATURE_SPECIFICATIONS.md), [Test Plan](../testing/TEST_PLAN.md).
-- **Notes:** No server upload or image processing is in scope.
+- **Notes:** Implemented on 2026-12-01. A `PNG` button in the colour panel renders a fresh frame before `toBlob`, so the file is never blank. Filename `forma-<product>-<colour>.png`; resolution follows `min(devicePixelRatio, 2)`. Rapid clicks are guarded and export failures surface through a live status message. Automated test: `TASK-202: downloads a non-blank PNG of the active view`; `npm test` → 10 passed, 0 failed. Narrow-viewport FOV fix landed with this task.
 
 ### MILESTONE-004 — Lifecycle and Accessibility Hardening
 
@@ -309,7 +309,7 @@ No task is currently marked `BLOCKED`. `TASK-006` is the only task in TESTING an
 
 ### Recommended: TASK-006 — Measure Mobile Rendering Baseline
 
-TASK-201 is complete, so TASK-202 (snapshot export) is now eligible. The critical path is still a real device measurement, which needs hardware:  `TASK-006` needs runtime FPS, frame time, draw calls, and renderer memory for at least one low-tier mobile profile plus a desktop comparison. The TASK-003 harness provides the browser-driving mechanism; the low-tier device profile still requires hardware that is not present in the development environment.
+TASK-201 and TASK-202 are complete, so MILESTONE-003 is done. TASK-203 (resource disposal) is the only remaining unblocked task. The critical path is still a real device measurement, which needs hardware:  `TASK-006` needs runtime FPS, frame time, draw calls, and renderer memory for at least one low-tier mobile profile plus a desktop comparison. The TASK-003 harness provides the browser-driving mechanism; the low-tier device profile still requires hardware that is not present in the development environment.
 
 ## 9. Completed Tasks
 
@@ -319,6 +319,7 @@ TASK-201 is complete, so TASK-202 (snapshot export) is now eligible. The critica
 | TASK-003 | `tests/smoke.test.js`, `tests/server.js`, `package.json` — 7/7 pass on 2026-11-16, 8/8 after TASK-204 |
 | TASK-204 | `index.html` render loop + `matchMedia` guard, `tests/smoke.test.js` reduced-motion test — `npm test` 8/8 pass on 2026-12-01 |
 | TASK-201 | `index.html` `tweenCameraTarget`/`updateCameraTween`, `tests/smoke.test.js` transition test — `npm test` 9/9 pass on 2026-12-01 |
+| TASK-202 | `index.html` export handler + `PNG` control, `tests/smoke.test.js` download test — `npm test` 10/10 pass on 2026-12-01 |
 | TASK-004 | `docs/architecture/adr/ADR-002-production-dependency-delivery.md` |
 | TASK-101 | `index.html:137-172`, `index.html:305-315` |
 | TASK-102 | `index.html:193-250` |

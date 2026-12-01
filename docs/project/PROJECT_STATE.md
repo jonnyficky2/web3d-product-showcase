@@ -17,7 +17,8 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - OrbitControls with damping, zoom limits, pan, and polar limits.
 - Auto-rotation cooldown after interaction.
 - Cancellable 350 ms camera-target tween on product switch (TASK-201), with reduced-motion snap.
-- Mobile layout fixes: touch-specific control hint and a glass card behind the product copy for contrast.
+- Mobile layout fixes: touch-specific control hint, a glass card behind the product copy for contrast, and an aspect-aware FOV that stops cropping products on narrow screens.
+- PNG snapshot export from the colour panel (TASK-202), resolution tied to `min(devicePixelRatio, 2)`.
 - Responsive DOM overlay and mailto CTA.
 - WebGL and module-load fallback, verified in Google Chrome on 2026-11-16 (TASK-001).
 - Browser smoke test suite covering load, product switching, colour swatches, resize, CTA generation, reduced-motion, and both failure paths (TASK-003, TASK-204). Run with `npm test`.
@@ -26,7 +27,6 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 
 - Adaptive low-end performance strategy.
 - Loading state.
-- Snapshot export.
 - CI workflow for the test suite.
 - Production dependency migration, deployment configuration, and security headers. ADR-002 now defines the strategy; implementation remains pending.
 - Runtime performance measurements on real low-tier mobile hardware (TASK-006).

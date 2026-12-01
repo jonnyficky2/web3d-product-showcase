@@ -40,6 +40,11 @@
       .swatch { width: 30px; height: 30px; padding: 0; border: 2px solid transparent; border-radius: 50%; background: var(--swatch); cursor: pointer; box-shadow: inset 0 0 0 1px #ffffff55; transition: transform .18s ease, border-color .18s ease; }
       .swatch:hover { transform: translateY(-2px); }
       .swatch[aria-pressed="true"] { border-color: #f5f7fb; box-shadow: 0 0 0 3px #ffffff26, inset 0 0 0 1px #ffffff55; }
+      .export-button { margin-left: auto; width: 34px; height: 30px; padding: 0; border: 1px solid #ffffff2b; border-radius: 9px; background: #ffffff0d; color: #b7c1ce; font: inherit; font-size: 8px; font-weight: 700; letter-spacing: .1em; cursor: pointer; transition: .2s ease; }
+      .export-button:hover { border-color: #ffffff70; color: #fff; }
+      .export-button:disabled { opacity: .5; cursor: progress; }
+      .export-status { margin: 8px 0 0; color: #e7a9a9; font-size: 9px; line-height: 1.4; }
+      .export-status[hidden] { display: none; }
       .buy-button { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 18px; padding: 13px 14px; border: 0; border-radius: 10px; background: #e2e8ee; color: #111820; text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .06em; cursor: pointer; transition: background .2s, transform .2s; }
       .buy-button:hover { background: #fff; transform: translateY(-1px); }
       .hint { margin: 13px 0 0; color: #728094; font-size: 9px; letter-spacing: .04em; }
@@ -99,8 +104,10 @@
         <button class="swatch" type="button" style="--swatch:#c5a982" data-color="#c5a982" aria-label="Warna sand" aria-pressed="true"></button>
         <button class="swatch" type="button" style="--swatch:#647f9e" data-color="#647f9e" aria-label="Warna slate" aria-pressed="false"></button>
         <button class="swatch" type="button" style="--swatch:#a56768" data-color="#a56768" aria-label="Warna rose" aria-pressed="false"></button>
+        <button class="export-button" id="export-button" type="button" aria-label="Unduh tampilan sebagai PNG" title="Unduh tampilan sebagai PNG">PNG</button>
       </div>
       <a class="buy-button" id="buy-button" href="mailto:hello@forma.example?subject=Order%20Forma%20One"><span>Pre-order</span><span aria-hidden="true">↗</span></a>
+      <p class="export-status" id="export-status" role="status" aria-live="polite" hidden></p>
       <p class="hint"><span class="hint-desktop">Drag untuk memutar · Scroll untuk zoom · Right-drag untuk pan</span><span class="hint-touch">Geser untuk memutar · Cubit untuk zoom</span></p>
     </aside>
     <section class="runtime-fallback" id="runtime-fallback" role="alert" aria-live="assertive" hidden>
@@ -180,6 +187,7 @@
       const stage = new THREE.Group(); scene.add(stage);
       const products = {};
       const palette = ["#c5a982", "#647f9e", "#a56768"];
+      const paletteNames = ["sand", "slate", "rose"];
       let activeProduct = "speaker";
       let activeColor = 0;
 
@@ -292,6 +300,8 @@
       const description = document.querySelector("#product-description");
       const specs = document.querySelector("#product-specs");
       const buyButton = document.querySelector("#buy-button");
+      const exportButton = document.querySelector("#export-button");
+      const exportStatus = document.querySelector("#export-status");
       function updateProduct(key) {
         activeProduct = key;
         Object.entries(products).forEach(([name, product]) => { product.group.visible = name === key; });
@@ -314,14 +324,47 @@
         product.colorMaterials.forEach((material) => material.color.set(palette[index]));
         swatches.forEach((button, buttonIndex) => button.setAttribute("aria-pressed", String(buttonIndex === index)));
       }
+      let exporting = false;
+      function showExportError(message) {
+        exportStatus.textContent = message;
+        exportStatus.hidden = false;
+      }
+      exportButton.addEventListener("click", () => {
+        if (exporting) return;
+        exporting = true;
+        exportButton.disabled = true;
+        exportStatus.hidden = true;
+        try {
+          renderer.render(scene, camera); // draw a fresh frame before reading the buffer
+          renderer.domElement.toBlob((blob) => {
+            exporting = false;
+            exportButton.disabled = false;
+            if (!blob) { showExportError("PNG tidak tersedia di peramban ini."); return; }
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `forma-${activeProduct}-${paletteNames[activeColor]}.png`;
+            document.body.append(link); link.click(); link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }, "image/png");
+        } catch {
+          exporting = false;
+          exportButton.disabled = false;
+          showExportError("PNG tidak tersedia di peramban ini.");
+        }
+      });
       tabs.forEach((tab) => tab.addEventListener("click", () => updateProduct(tab.dataset.product)));
       swatches.forEach((button, index) => button.addEventListener("click", () => applyColor(index)));
 
       function onResize() {
-        camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+        camera.aspect = innerWidth / innerHeight;
+        // wide screens keep 34°; narrow ones widen the vertical FOV so the product is not cropped
+        camera.fov = camera.aspect < 1 ? Math.min(62, THREE.MathUtils.radToDeg(2 * Math.atan(0.30573 / camera.aspect))) : 34;
+        camera.updateProjectionMatrix();
         renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       }
       window.addEventListener("resize", onResize);
+      onResize();
       let previousTime = 0;
       function animate(time) {
         requestAnimationFrame(animate);
