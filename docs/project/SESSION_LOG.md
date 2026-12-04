@@ -1,5 +1,13 @@
 # Session Log
 
+## 2026-12-04 — Mobile viewport anchoring for iOS Safari
+
+- A device screenshot showed the control panel clipped by Safari's bottom toolbar: fixed overlays were anchored to the layout viewport, which iOS extends behind the toolbar. The same screenshot still showed the pre-fix CTA layout, so that tab had not reloaded the earlier fix.
+- Anchored overlays to a `100dvh` body (`100vh` fallback) with `position: absolute` instead of `position: fixed`, and added `env(safe-area-inset-bottom)` to the mobile panel bottom. Desktop, portrait and landscape canvas sizes verified unchanged.
+- Extended the mobile overlay regression test with 375×548, 390×592 and 390×664 (iPhone with Safari toolbars visible).
+- `npm test` → 12 passed, 0 failed.
+- Open design question: on a ~590 px-tall Safari viewport the copy card still covers most of the 3D product because the card, panel and product cannot all fit. Options are a compact card (drop the description) or a collapsible copy sheet; waiting on a decision.
+
 ## 2026-12-01 — Mobile layout audit and overlay fixes
 
 - Measured eight viewports in Chrome. Found the copy card's fixed `bottom: 235px`: on 568×320, 640×360 and 667×375 the card's top became −172, −132 and −117 px, so the title left the viewport and overlapped the brand and status. At 320×568 the card overlapped the status line by 7 px.

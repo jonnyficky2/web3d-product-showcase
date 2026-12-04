@@ -222,6 +222,7 @@ test("TASK-203: disposes scene resources and stops the render loop", async () =>
 test("mobile: key overlays stay on-screen and never overlap", async () => {
   const viewports = [
     [320, 568], [360, 640], [390, 844], [412, 915], [568, 320], [667, 375],
+    [375, 548], [390, 592], [390, 664], // iPhone with Safari toolbars visible
   ];
   for (const [width, height] of viewports) {
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });

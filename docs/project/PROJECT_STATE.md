@@ -17,7 +17,7 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - OrbitControls with damping, zoom limits, pan, and polar limits.
 - Auto-rotation cooldown after interaction.
 - Cancellable 350 ms camera-target tween on product switch (TASK-201), with reduced-motion snap.
-- Mobile layout fixes: touch-specific control hint, a glass card behind the product copy for contrast, an aspect-aware FOV that stops cropping products on narrow screens, a copy card anchored below the status (no more negative top on short/landscape viewports), a compact short-landscape variant, and an in-flow CTA that no longer covers the PNG control or the hint.
+- Mobile layout fixes: touch-specific control hint, a glass card behind the product copy for contrast, an aspect-aware FOV that stops cropping products on narrow screens, a copy card anchored below the status (no more negative top on short/landscape viewports), a compact short-landscape variant, an in-flow CTA that no longer covers the PNG control or the hint, and overlays anchored to a `100dvh` body so iOS Safari's bottom toolbar no longer clips the control panel.
 - PNG snapshot export from the colour panel (TASK-202), resolution tied to `min(devicePixelRatio, 2)`.
 - Idempotent scene disposal (TASK-203): geometry/material disposal, controls and renderer teardown, animation cancel, listener removal, canvas removal; exposed as `window.__forma.dispose()` and triggered on real unload.
 - Responsive DOM overlay and mailto CTA.
