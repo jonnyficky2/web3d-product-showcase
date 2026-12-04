@@ -17,12 +17,12 @@ The core interactive scene exists in `index.html`. Production readiness work rem
 - OrbitControls with damping, zoom limits, pan, and polar limits.
 - Auto-rotation cooldown after interaction.
 - Cancellable 350 ms camera-target tween on product switch (TASK-201), with reduced-motion snap.
-- Mobile layout fixes: touch-specific control hint, a glass card behind the product copy for contrast, and an aspect-aware FOV that stops cropping products on narrow screens.
+- Mobile layout fixes: touch-specific control hint, a glass card behind the product copy for contrast, an aspect-aware FOV that stops cropping products on narrow screens, a copy card anchored below the status (no more negative top on short/landscape viewports), a compact short-landscape variant, and an in-flow CTA that no longer covers the PNG control or the hint.
 - PNG snapshot export from the colour panel (TASK-202), resolution tied to `min(devicePixelRatio, 2)`.
 - Idempotent scene disposal (TASK-203): geometry/material disposal, controls and renderer teardown, animation cancel, listener removal, canvas removal; exposed as `window.__forma.dispose()` and triggered on real unload.
 - Responsive DOM overlay and mailto CTA.
 - WebGL and module-load fallback, verified in Google Chrome on 2026-11-16 (TASK-001).
-- Browser smoke test suite covering load, product switching, colour swatches, resize, CTA generation, reduced-motion, and both failure paths (TASK-003, TASK-204). Run with `npm test`.
+- Browser smoke test suite covering load, product switching, colour swatches, resize, CTA generation, reduced-motion, both failure paths, and mobile overlay geometry across six viewports (TASK-003, TASK-204). Run with `npm test`.
 
 ## Incomplete or pending
 

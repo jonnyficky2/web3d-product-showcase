@@ -1,5 +1,14 @@
 # Session Log
 
+## 2026-12-01 — Mobile layout audit and overlay fixes
+
+- Measured eight viewports in Chrome. Found the copy card's fixed `bottom: 235px`: on 568×320, 640×360 and 667×375 the card's top became −172, −132 and −117 px, so the title left the viewport and overlapped the brand and status. At 320×568 the card overlapped the status line by 7 px.
+- Also found the absolutely positioned pre-order CTA covered the PNG export button (34×6 px in portrait, 34×17 px in landscape) and squeezed the hint into a 102 px column.
+- Fix: the mobile copy card is now anchored with `top: 96px` instead of `bottom: 235px`; the CTA is in normal flow at the bottom of the panel; the hint spans the full panel width. Added a short-viewport variant (`max-width: 680px` and `max-height: 480px`) that hides the description/specs, compacts the title and moves the panel to a 236 px bottom-right column, keeping the product visible.
+- Added a mobile overlay regression test over six viewports: nothing leaves the viewport, and status/copy, copy/panel, PNG/CTA, hint/CTA pairs do not overlap.
+- `npm test` → 12 passed, 0 failed.
+- Synced project state, feature specs, accessibility audit, QA report, test plan/cases, README.
+
 ## 2026-12-01 — TASK-203 resource disposal lifecycle
 
 - Added `disposeScene()`: cancels the tracked animation frame, removes resize and OrbitControls listeners, disposes every geometry and each unique material, disposes controls and renderer, forces context loss, and removes the canvas. Idempotent; exposed as `window.__forma.dispose()`; `pagehide` triggers it on real unload but skips bfcache restores.

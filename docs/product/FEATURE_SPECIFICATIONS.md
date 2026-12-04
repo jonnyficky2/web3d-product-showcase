@@ -20,6 +20,10 @@ A `PNG` button in the colour panel renders a fresh frame and downloads the canva
 
 Above a 1:1 aspect ratio the camera keeps a 34° vertical FOV. Below it the FOV widens up to 62° to hold the horizontal framing constant, so narrow screens do not crop the product.
 
+## Mobile overlays
+
+Below a 680 px viewport width the product copy becomes a card anchored 96 px from the top, so it never collides with the status line or leaves the viewport. The pre-order CTA stays in normal flow at the bottom of the control panel; the export and hint controls keep their own space. On short viewports (680 px wide or less and 480 px tall or less) the card drops its description and specs and the control panel moves to a 236 px column at bottom-right, keeping the product visible between them.
+
 ## CTA
 
 The current CTA opens `mailto:hello@forma.example` with a product-name subject. Variant inclusion is planned.

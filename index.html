@@ -61,16 +61,27 @@
         .status { left: 20px; top: 72px; }
         .product-switcher { left: 18px; top: 32%; gap: 7px; }
         .product-tab { width: 35px; height: 35px; border-radius: 10px; }
-        .product-copy { left: 68px; bottom: 235px; max-width: min(270px, calc(100vw - 88px)); padding: 14px 16px; border: 1px solid #ffffff14; border-radius: 16px; background: #0b1119c9; backdrop-filter: blur(10px); box-shadow: 0 18px 60px #0005; }
+        .product-copy { left: 68px; top: 96px; bottom: auto; max-width: min(270px, calc(100vw - 88px)); padding: 14px 16px; border: 1px solid #ffffff14; border-radius: 16px; background: #0b1119c9; backdrop-filter: blur(10px); box-shadow: 0 18px 60px #0005; }
         h1 { font-size: 42px; }
         .description { font-size: 12px; }
         .specs { gap: 15px; margin-top: 13px; }
         .controls-panel { left: 18px; right: 18px; bottom: 16px; width: auto; padding: 13px 15px; }
         .panel-title { margin-bottom: 9px; }
-        .buy-button { position: absolute; right: 14px; bottom: 14px; width: 142px; margin: 0; padding: 12px; }
-        .hint { margin-top: 10px; max-width: calc(100% - 150px); }
+        .buy-button { position: static; width: 100%; margin-top: 12px; padding: 12px; }
+        .hint { margin-top: 10px; }
         .hint-desktop { display: none; }
         .hint-touch { display: inline; }
+      }
+      /* short phones, mostly landscape: keep the copy above the panel instead of off-screen */
+      @media (max-width: 680px) and (max-height: 480px) {
+        .topbar { padding: 14px 18px; }
+        .status { display: none; }
+        .product-switcher { top: 40%; }
+        .product-copy { top: 66px; max-width: 230px; padding: 10px 12px; }
+        .product-copy .description, .product-copy .specs { display: none; }
+        .product-copy h1 { font-size: 26px; margin: 4px 0 0; }
+        .controls-panel { left: auto; right: 12px; width: 236px; padding: 10px 12px; }
+        .panel-title { margin-bottom: 7px; }
       }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
     </style>

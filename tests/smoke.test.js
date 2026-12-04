@@ -219,6 +219,55 @@ test("TASK-203: disposes scene resources and stops the render loop", async () =>
   }
 });
 
+test("mobile: key overlays stay on-screen and never overlap", async () => {
+  const viewports = [
+    [320, 568], [360, 640], [390, 844], [412, 915], [568, 320], [667, 375],
+  ];
+  for (const [width, height] of viewports) {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    try {
+      const page = await context.newPage();
+      await page.goto(origin, { waitUntil: "load" });
+      await page.waitForSelector("#stage canvas");
+      await page.waitForTimeout(300);
+      const result = await page.evaluate(() => {
+        const names = [".topbar", ".status", ".product-switcher", ".product-copy", ".controls-panel", "#export-button", ".buy-button", ".hint"];
+        const boxes = {};
+        for (const name of names) {
+          const el = document.querySelector(name);
+          if (!el) continue;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 && r.height === 0) continue; // hidden on purpose
+          boxes[name] = { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+        }
+        const offscreen = Object.entries(boxes)
+          .filter(([, b]) => b.x < -0.5 || b.y < -0.5 || b.right > innerWidth + 0.5 || b.bottom > innerHeight + 0.5)
+          .map(([name]) => name);
+        const pairs = [
+          [".status", ".product-copy"],
+          [".product-copy", ".controls-panel"],
+          ["#export-button", ".buy-button"],
+          [".hint", ".buy-button"],
+        ];
+        const overlaps = pairs
+          .filter(([a, b]) => {
+            const one = boxes[a], two = boxes[b];
+            if (!one || !two) return false;
+            return Math.min(one.right, two.right) - Math.max(one.x, two.x) > 1
+              && Math.min(one.bottom, two.bottom) - Math.max(one.y, two.y) > 1;
+          })
+          .map(([a, b]) => `${a} overlaps ${b}`);
+        return { offscreen, overlaps };
+      });
+      const label = `${width}x${height}`;
+      assert.deepEqual(result.offscreen, [], `${label}: these overlays fall outside the viewport`);
+      assert.deepEqual(result.overlaps, [], `${label}: overlapping overlays`);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test("TASK-204: honours prefers-reduced-motion for auto-rotation", async () => {
   const { context, page } = await openApp({ reducedMotion: "reduce" });
   try {

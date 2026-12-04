@@ -72,7 +72,7 @@ npm install   # sekali — hanya mengunduh playwright-core, tanpa browser
 npm test
 ```
 
-Hasil terverifikasi (2026-12-01): **11 passed, 0 failed**. Detail skenario ada di [`docs/testing/TEST_PLAN.md`](docs/testing/TEST_PLAN.md).
+Hasil terverifikasi (2026-12-01): **12 passed, 0 failed**. Detail skenario ada di [`docs/testing/TEST_PLAN.md`](docs/testing/TEST_PLAN.md).
 
 > Catatan: `npm install` hanya dibutuhkan untuk tooling test. Aplikasi tetap berjalan zero-build lewat `python3 -m http.server 8000`.
 
