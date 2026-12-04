@@ -22,7 +22,7 @@ Above a 1:1 aspect ratio the camera keeps a 34° vertical FOV. Below it the FOV 
 
 ## Mobile overlays
 
-Below a 680 px viewport width the product copy becomes a card anchored 96 px from the top, so it never collides with the status line or leaves the viewport. The pre-order CTA stays in normal flow at the bottom of the control panel; the export and hint controls keep their own space. On short viewports (680 px wide or less and 480 px tall or less) the card drops its description and specs and the control panel moves to a 236 px column at bottom-right, keeping the product visible between them. Overlays are positioned inside a `100dvh` body rather than the layout viewport, so mobile browser toolbars do not cover the bottom panel, and the panel reserves `env(safe-area-inset-bottom)` for the home indicator.
+Below a 680 px viewport width the product copy becomes a card anchored 96 px from the top, so it never collides with the status line or leaves the viewport. The pre-order CTA stays in normal flow at the bottom of the control panel; the export and hint controls keep their own space. On mobile the card keeps the eyebrow, title and specs; the marketing description is hidden. The camera applies a 30 px downward view offset (cleared above 680 px) so the product sits in the free band between the card and the panel. On short viewports (680 px wide or less and 480 px tall or less) the card also drops the specs and the control panel moves to a 236 px column at bottom-right. Overlays are positioned inside a `100dvh` body rather than the layout viewport, so mobile browser toolbars do not cover the bottom panel, and the panel reserves `env(safe-area-inset-bottom)` for the home indicator.
 
 ## CTA
 

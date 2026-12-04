@@ -61,10 +61,10 @@
         .status { left: 20px; top: 72px; }
         .product-switcher { left: 18px; top: 32%; gap: 7px; }
         .product-tab { width: 35px; height: 35px; border-radius: 10px; }
-        .product-copy { left: 68px; top: 96px; bottom: auto; max-width: min(270px, calc(100vw - 88px)); padding: 14px 16px; border: 1px solid #ffffff14; border-radius: 16px; background: #0b1119c9; backdrop-filter: blur(10px); box-shadow: 0 18px 60px #0005; }
-        h1 { font-size: 42px; }
-        .description { font-size: 12px; }
-        .specs { gap: 15px; margin-top: 13px; }
+        .product-copy { left: 68px; top: 96px; bottom: auto; max-width: min(270px, calc(100vw - 88px)); padding: 12px 14px; border: 1px solid #ffffff14; border-radius: 16px; background: #0b1119c9; backdrop-filter: blur(10px); box-shadow: 0 18px 60px #0005; }
+        h1 { font-size: 34px; }
+        .description { display: none; }
+        .specs { gap: 15px; margin-top: 12px; }
         .controls-panel { left: 18px; right: 18px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: auto; padding: 13px 15px; }
         .panel-title { margin-bottom: 9px; }
         .buy-button { position: static; width: 100%; margin-top: 12px; padding: 12px; }
@@ -373,6 +373,9 @@
         camera.aspect = innerWidth / innerHeight;
         // wide screens keep 34°; narrow ones widen the vertical FOV so the product is not cropped
         camera.fov = camera.aspect < 1 ? Math.min(62, THREE.MathUtils.radToDeg(2 * Math.atan(0.30573 / camera.aspect))) : 34;
+        // on phones the compact copy card sits on top, so lift the product into the free band below it
+        if (innerWidth <= 680) camera.setViewOffset(innerWidth, innerHeight, 0, -30, innerWidth, innerHeight);
+        else camera.clearViewOffset();
         camera.updateProjectionMatrix();
         renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       }

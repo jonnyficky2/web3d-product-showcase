@@ -258,11 +258,19 @@ test("mobile: key overlays stay on-screen and never overlap", async () => {
               && Math.min(one.bottom, two.bottom) - Math.max(one.y, two.y) > 1;
           })
           .map(([a, b]) => `${a} overlaps ${b}`);
-        return { offscreen, overlaps };
+        const gap = boxes[".product-copy"] && boxes[".controls-panel"]
+          ? boxes[".controls-panel"].y - boxes[".product-copy"].bottom
+          : 0;
+        const stacked = !matchMedia("(max-width: 680px) and (max-height: 480px)").matches;
+        return { offscreen, overlaps, gap, stacked, lifted: Boolean(window.__forma.camera.view?.enabled) };
       });
       const label = `${width}x${height}`;
       assert.deepEqual(result.offscreen, [], `${label}: these overlays fall outside the viewport`);
       assert.deepEqual(result.overlaps, [], `${label}: overlapping overlays`);
+      if (result.stacked) {
+        assert.ok(result.gap >= 110, `${label}: only ${Math.round(result.gap)}px between the copy card and the panel`);
+      }
+      assert.ok(result.lifted, `${label}: the camera must lift the product into the free band`);
     } finally {
       await context.close();
     }

@@ -9,6 +9,7 @@
 - Camera transitions snap instead of animating under `prefers-reduced-motion` (TASK-201).
 - Mobile product copy sits on an opaque glass card, raising body-text contrast above the 3D scene, and is anchored below the status line so it is never clipped on 320 px-wide or landscape viewports.
 - On mobile the pre-order CTA no longer covers the PNG export button or the gesture hint, and both keep their full labels and focus order.
+- On mobile the marketing description is hidden to keep the product visible; the eyebrow, title and specs stay, and the full description remains on desktop. This is a deliberate content adaptation, not a hidden control.
 
 ## Findings
 

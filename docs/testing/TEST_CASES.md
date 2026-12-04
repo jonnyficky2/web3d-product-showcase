@@ -13,4 +13,4 @@
 | TC-009 | Switch product and watch camera | Target eases over ~350 ms without snapping | Automated in `tests/smoke.test.js` (TASK-201) |
 | TC-010 | Click PNG after picking product and colour | Downloaded PNG is non-blank and matches the view | Automated in `tests/smoke.test.js` (TASK-202) |
 | TC-011 | Call `window.__forma.dispose()` | Geometry released, canvas removed, render loop stopped, repeated call safe | Automated in `tests/smoke.test.js` (TASK-203) |
-| TC-012 | Open at 320×568, 360×640, 390×844, 412×915, 568×320, 667×375 | Overlays stay on-screen; status, copy, panel, PNG and CTA do not overlap | Automated in `tests/smoke.test.js` (mobile layout regression) |
+| TC-012 | Open at nine portrait and landscape viewports | Overlays stay on-screen, status/copy/panel/PNG/CTA do not overlap, ≥110 px free band between card and panel, camera lift active | Automated in `tests/smoke.test.js` (mobile layout regression) |

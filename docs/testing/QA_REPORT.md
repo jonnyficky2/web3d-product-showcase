@@ -19,9 +19,10 @@ The application was served over HTTP from the repository root by `tests/server.j
 - CDN/module failure path: pass — fallback visible with `role="alert"`, message `The 3D preview could not load. Check your connection, enable WebGL, and reload the page.`
 - Product switching, colour swatches, resize, and CTA generation: pass.
 - Camera transition: pass — target eases monotonically to 1.45, settles near 350 ms, no snap.
+- Mobile product framing: pass — at 320×568, 375×548 and 390×592 the speaker, headphones and watch sit between the copy card (ends at 264 px) and the control panel.
 - PNG export: pass — filename `forma-headphones-slate.png`, 318 KB export inspected by eye, PNG dimensions equal the canvas backing store (DPR 2 on mobile).
 - Scene disposal: pass — 10 geometries → 0, canvas removed, render frame counter frozen, no page errors, second dispose is a no-op.
-- Mobile overlays: pass — at 320×568, 360×640, 390×844, 412×915, 568×320 and 667×375 no tracked overlay leaves the viewport and none of the status/copy, copy/panel, PNG/CTA, hint/CTA pairs overlap.
+- Mobile overlays: pass — at nine portrait and landscape viewports no tracked overlay leaves the viewport, none of the status/copy, copy/panel, PNG/CTA, hint/CTA pairs overlap, the stacked card/panel gap is at least 110 px and the camera view offset is active.
 - CI execution: not applicable — no workflow is configured.
 - Reduced motion: pass — verified in Chrome through Playwright emulation (`reducedMotion: "reduce"`); a real OS-level toggle remains unverified.
 - Firefox, Safari, Edge, real iOS/Android devices, and CPU/GPU throttling: not executed in this environment.

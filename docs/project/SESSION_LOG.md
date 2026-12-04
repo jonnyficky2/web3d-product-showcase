@@ -6,7 +6,10 @@
 - Anchored overlays to a `100dvh` body (`100vh` fallback) with `position: absolute` instead of `position: fixed`, and added `env(safe-area-inset-bottom)` to the mobile panel bottom. Desktop, portrait and landscape canvas sizes verified unchanged.
 - Extended the mobile overlay regression test with 375×548, 390×592 and 390×664 (iPhone with Safari toolbars visible).
 - `npm test` → 12 passed, 0 failed.
-- Open design question: on a ~590 px-tall Safari viewport the copy card still covers most of the 3D product because the card, panel and product cannot all fit. Options are a compact card (drop the description) or a collapsible copy sheet; waiting on a decision.
+- Compacted the mobile copy card (description hidden, title 34 px) and lifted the product 30 px with `camera.setViewOffset` on viewports up to 680 px wide. Measured at 320×568, 375×548 and 390×592: the product now sits between the card (ends at 264 px) and the panel, with 119–163 px of free band and no clipping. The reframe is cleared on desktop.
+- Strengthened the mobile regression test: the stacked card/panel gap must be at least 110 px and the camera view offset must be active.
+- `npm test` → 12 passed, 0 failed.
+- Trade-off documented: the marketing description is hidden on mobile; title and specs remain.
 
 ## 2026-12-01 — Mobile layout audit and overlay fixes
 
